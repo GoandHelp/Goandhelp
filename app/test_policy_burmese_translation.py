@@ -80,6 +80,7 @@ def number_set(text: str) -> set[str]:
 def latin_residue(text: str) -> list[str]:
     for name in sorted(PROPER_NAMES, key=len, reverse=True):
         text = text.replace(name, " ")
+    text = re.sub(r"(?<=\d)\s*(?:km|m)\b", " ", text)
     return re.findall(r"[A-Za-z]{2,}", text)
 
 
@@ -147,6 +148,12 @@ class BurmesePolicyTranslationTests(unittest.TestCase):
                             self.assertGreaterEqual(
                                 len(value), len(source) * 0.35
                             )
+        with self.assertRaisesRegex(
+            ValueError, "Policy attribution missing Go and Help"
+        ):
+            validate_rows(("How to use Go and Help",), {"my": ("အသုံးပြုနည်း",)})
+        self.assertEqual(latin_residue("500m 1km 0.5–1 km"), [])
+        self.assertTrue(latin_residue("km"))
         self.assertEqual(total_rows, 177)
         self.assertEqual(len(all_sources), 175)
         credits_date = POLICY_DOCUMENTS["credits"]["updated"]

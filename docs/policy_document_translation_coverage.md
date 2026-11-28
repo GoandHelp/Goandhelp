@@ -287,10 +287,31 @@ was repaired without changing native Czech data.
   existing document headings, and use native Burmese for generic controls and
   location modes. Burmese plan names use `လစဉ်လက်မှတ်` and `နှစ်စဉ်အသင်းဝင်ခွင့်`.
   The original eight Burmese Credits entries remain unchanged, with only the
-  established effective Credits-title override. Expected progress is **6,394
-  authored, 6,409 effective and 507 missing**; the Burmese focused checks are
-  pending. Coverage remains partial, and no human linguistic or legal review is
-  claimed.
+  established effective Credits-title override. Its four focused checks are
+  verified passed at **6,394 authored, 6,409 effective and 507 missing**. The
+  unconditional attribution guard remains intact; one agreement paragraph was
+  repaired to retain Go and Help, and metric-unit recognition now requires a
+  numeric boundary. Coverage remains partial, and no human linguistic or legal
+  review is claimed.
+  repaired to retain Go and Help, and metric-unit recognition now requires a
+  numeric boundary. Coverage remains partial, and no human linguistic or legal
+  review is claimed.
+- Nepali batch: the three literal catalogs provide 177 whole fields (85 handbook,
+  including all 51 merged safety fields; 41 privacy; 51 agreement). The four
+  focused checks are verified passed at **6,568 authored, 6,578 effective and
+  338 missing**. Its eight Credits entries remain unchanged; the shared document
+  date reuses the existing Credits wording. This remains partial coverage, with
+  no independent human linguistic or legal review claimed.
+- Tamil batch: `app/policy_catalog_howto_tamil.py` (85),
+  `app/policy_catalog_privacy_tamil.py` (41) and
+  `app/policy_catalog_agreement_tamil.py` (51) add 177 full-field literal Tamil
+  rows, including the complete merged safety content. The shared date reuses the
+  existing Credits wording; the batch expects 6,742 authored, 6,747 effective and
+  169 missing entries, pending its four focused checks. Tamil plan labels are
+  `மாதச் சீட்டு` and `ஆண்டு அனுமதிச்சீட்டு`. The original Credits rows are not
+  changed; the established effective Credits-title override remains distinct.
+  Wider coverage remains partial, and no independent human linguistic or legal
+  review is claimed.
 
 Verified checkpoints: Chinese **5,002 / 5,057 / 1,859** (27 complete locales),
 Bengali **5,176 / 5,226 / 1,690** (28), Gujarati **5,350 / 5,395 / 1,521**
@@ -299,13 +320,11 @@ Bengali **5,176 / 5,226 / 1,690** (28), Gujarati **5,350 / 5,395 / 1,521**
 6,071 / 845** (33), and Marathi **6,220 / 6,240 / 676** (34) authored /
 effective / missing pairs. The Marathi checks passed; a fixture-only spelling
 repair changed no Marathi translation data. Burmese is implemented with expected
-totals of **6,394 / 6,409 / 507** (35); its checks are pending, so these are
-expected rather than runtime-verified figures. Progress guards do not require
-other locales to remain incomplete; reader chrome is excluded. The Dutch title
+Burmese is verified at **6,394 / 6,409 / 507** (35 complete locales). Nepali is verified at **6,568 / 6,578 / 338** (36 complete locales). Tamil is implemented with expected totals of **6,742 / 6,747 / 169** (37 expected complete locales); its checks are pending, so these are expected rather than runtime-verified figures. Progress guards do not require other locales to remain incomplete; reader chrome is excluded.
 `Credits` is a documented natural-language coincidence, not a paragraph fallback.
 Native effective Credits titles are preserved separately from authored titles.
 Coverage remains partial for the 39-language deliverable; wider interface gaps
-are outside this batch.
+are outside this batch. Burmese, Nepali and Tamil progress are recorded below.
 
 ## Checks
 
@@ -610,9 +629,11 @@ effective Credits preservation with the frozen Credits checksum; all merged
 safety fields and source-bound privacy, location-mode, age, emergency, renewal,
 cancellation, refund, liability and local-consumer-law clauses; progress-safe
 totals; and the frozen canonical English checksum. Expected progress is **6,394
-authored, 6,409 effective and 507 missing**. These new checks are pending; totals
-are expected, not runtime-verified. This bounded batch does not replace or waive
-the unchanged strict all-38/all-182 release gate.
+authored, 6,409 effective and 507 missing**. Its four focused checks are verified
+passed. The unconditional attribution guard remains intact; one agreement
+paragraph was repaired to retain Go and Help, and metric-unit recognition now
+requires a numeric boundary. This bounded batch does not replace or waive the
+unchanged strict all-38/all-182 release gate.
 
 The original strict all-38/all-182 release gate is unchanged. No human
 linguistic/legal review or legal certification is claimed.
