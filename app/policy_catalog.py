@@ -122,6 +122,9 @@ from app.policy_catalog_agreement_nepali import AGREEMENT_NEPALI_ROWS
 from app.policy_catalog_howto_tamil import HOWTO_TAMIL_ROWS
 from app.policy_catalog_privacy_tamil import PRIVACY_TAMIL_ROWS
 from app.policy_catalog_agreement_tamil import AGREEMENT_TAMIL_ROWS
+from app.policy_catalog_howto_telugu import HOWTO_TELUGU_ROWS
+from app.policy_catalog_privacy_telugu import PRIVACY_TELUGU_ROWS
+from app.policy_catalog_agreement_telugu import AGREEMENT_TELUGU_ROWS
 
 POLICY_DOCUMENT_KEYS: tuple[str, ...] = (
     "howto",
@@ -358,6 +361,9 @@ for _keys, _rows in (
     (DOCUMENT_SOURCE_KEYS["howto"], HOWTO_TAMIL_ROWS),
     (DOCUMENT_SOURCE_KEYS["privacy"], PRIVACY_TAMIL_ROWS),
     (DOCUMENT_SOURCE_KEYS["agreement"], AGREEMENT_TAMIL_ROWS),
+    (DOCUMENT_SOURCE_KEYS["howto"], HOWTO_TELUGU_ROWS),
+    (DOCUMENT_SOURCE_KEYS["privacy"], PRIVACY_TELUGU_ROWS),
+    (DOCUMENT_SOURCE_KEYS["agreement"], AGREEMENT_TELUGU_ROWS),
     (POLICY_CHROME_KEYS, POLICY_CHROME_ROWS),
 ):
     for _locale, _entries in validate_rows(_keys, _rows).items():

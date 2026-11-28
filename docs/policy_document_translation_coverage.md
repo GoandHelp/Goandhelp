@@ -21,18 +21,18 @@ rules, dependencies, database schema, external APIs or logo assets were changed.
   Dutch, Swedish, Danish, Finnish, Czech, Polish, Hungarian, Romanian, Greek,
   Russian, Turkish, Indonesian, Urdu, Vietnamese, Thai, Hindi, Arabic, Persian,
   Hebrew, Swahili, Amharic, Chinese, Bengali, Gujarati, Japanese, Kannada, Korean,
-  Malayalam, Marathi and Burmese (the shared date is already included in Credits).
+  Malayalam, Marathi, Burmese, Nepali, Tamil and Telugu (the shared date is already included in Credits).
 - User agreement: all 51 fields in French, German, Spanish, Italian, Dutch,
   Swedish, Danish, Finnish, Czech, Polish, Portuguese, Hungarian, Romanian,
   Greek, Russian, Turkish, Indonesian, Urdu, Vietnamese, Thai, Hindi, Arabic,
   Persian, Hebrew, Swahili, Amharic, Chinese, Bengali, Gujarati, Japanese, Kannada,
-  Korean, Malayalam, Marathi and Burmese (the date is already included in Credits).
+  Korean, Malayalam, Marathi, Burmese, Nepali, Tamil and Telugu (the date is already included in Credits).
 - Handbook: all 85 fields in French, German, Spanish, Italian, Portuguese,
   Dutch, Swedish, Danish, Finnish, Czech, Polish, Hungarian, Romanian, Greek,
   Russian, Turkish, Indonesian, Urdu, Vietnamese, Thai, Hindi, Arabic, Persian,
   Hebrew, Swahili, Amharic, Chinese, Bengali, Gujarati, Japanese, Kannada, Korean,
-  Malayalam, Marathi and Burmese, including the entire merged safety notice and every safety
-  section (the shared date is already included in Credits).
+  Malayalam, Marathi, Burmese, Nepali, Tamil and Telugu, including the entire merged safety
+  notice and every safety section (the shared date is already included in Credits).
 - Spanish batch: `app/policy_catalog_howto_spanish.py` (85),
   `app/policy_catalog_privacy_spanish.py` (41) and
   `app/policy_catalog_agreement_spanish.py` (51) add exactly 177 literal
@@ -288,11 +288,9 @@ was repaired without changing native Czech data.
   location modes. Burmese plan names use `လစဉ်လက်မှတ်` and `နှစ်စဉ်အသင်းဝင်ခွင့်`.
   The original eight Burmese Credits entries remain unchanged, with only the
   established effective Credits-title override. Its four focused checks are
-  verified passed at **6,394 authored, 6,409 effective and 507 missing**. The
+Verified progress is **6,394
+  authored, 6,409 effective and 507 missing**.
   unconditional attribution guard remains intact; one agreement paragraph was
-  repaired to retain Go and Help, and metric-unit recognition now requires a
-  numeric boundary. Coverage remains partial, and no human linguistic or legal
-  review is claimed.
   repaired to retain Go and Help, and metric-unit recognition now requires a
   numeric boundary. Coverage remains partial, and no human linguistic or legal
   review is claimed.
@@ -306,25 +304,39 @@ was repaired without changing native Czech data.
   `app/policy_catalog_privacy_tamil.py` (41) and
   `app/policy_catalog_agreement_tamil.py` (51) add 177 full-field literal Tamil
   rows, including the complete merged safety content. The shared date reuses the
-  existing Credits wording; the batch expects 6,742 authored, 6,747 effective and
-  169 missing entries, pending its four focused checks. Tamil plan labels are
-  `மாதச் சீட்டு` and `ஆண்டு அனுமதிச்சீட்டு`. The original Credits rows are not
-  changed; the established effective Credits-title override remains distinct.
-  Wider coverage remains partial, and no independent human linguistic or legal
-  review is claimed.
+  existing Credits wording. Four focused checks are verified passed at **6,742
+  authored, 6,747 effective and 169 missing**. A fixture-only synonym repair
+  changed no native Tamil data. Tamil plan labels are `மாதச் சீட்டு` and
+  `ஆண்டு அனுமதிச்சீட்டு`. The original Credits rows are unchanged; the established
+  effective Credits-title override remains distinct. Wider coverage remains
+  partial, and no independent human linguistic or legal review is claimed.
+- Telugu batch: `app/policy_catalog_howto_telugu.py` (85),
+  `app/policy_catalog_privacy_telugu.py` (41) and
+  `app/policy_catalog_agreement_telugu.py` (51) add 177 literal full-field Telugu
+  translations, including all 51 merged safety fields. The exact Telugu Credits
+  date is reused, with native Telugu for generic controls and native annual-pass
+  wording; the established Telugu Credits title and all eight Credits entries
+  remain unchanged. Expected totals are **6,916 authored, 6,916 effective and
+  0 missing**, pending the four focused Telugu checks and the final all-locale
+  coverage gate. No independent human linguistic or legal review is claimed.
 
 Verified checkpoints: Chinese **5,002 / 5,057 / 1,859** (27 complete locales),
 Bengali **5,176 / 5,226 / 1,690** (28), Gujarati **5,350 / 5,395 / 1,521**
 (29), Japanese **5,524 / 5,564 / 1,352** (30), Kannada **5,698 / 5,733 /
 1,183** (31), Korean **5,872 / 5,902 / 1,014** (32), Malayalam **6,046 /
 6,071 / 845** (33), and Marathi **6,220 / 6,240 / 676** (34) authored /
-effective / missing pairs. The Marathi checks passed; a fixture-only spelling
-repair changed no Marathi translation data. Burmese is implemented with expected
-Burmese is verified at **6,394 / 6,409 / 507** (35 complete locales). Nepali is verified at **6,568 / 6,578 / 338** (36 complete locales). Tamil is implemented with expected totals of **6,742 / 6,747 / 169** (37 expected complete locales); its checks are pending, so these are expected rather than runtime-verified figures. Progress guards do not require other locales to remain incomplete; reader chrome is excluded.
-`Credits` is a documented natural-language coincidence, not a paragraph fallback.
-Native effective Credits titles are preserved separately from authored titles.
-Coverage remains partial for the 39-language deliverable; wider interface gaps
-are outside this batch. Burmese, Nepali and Tamil progress are recorded below.
+effective / missing pairs. Marathi's fixture-only spelling repair changed no
+native text. Burmese is verified at **6,394 / 6,409 / 507** (35 complete locales);
+Nepali at **6,568 / 6,578 / 338** (36); and Tamil at **6,742 / 6,747 / 169**
+(37). Tamil's fixture-only synonym repair changed no native data. Telugu is
+implemented with expected **6,916 / 6,916 / 0** authored / effective / missing
+pairs; its four focused checks and the new final global coverage gate are pending.
+The 37 completed locales remain complete, with Telugu expected to complete all
+38 locales. Progress guards do not require other locales to remain incomplete;
+reader chrome is excluded. `Credits` is a documented natural-language
+coincidence, not a paragraph fallback. Native effective Credits titles are
+preserved separately from authored titles. Coverage remains partial for the
+39-language deliverable; wider interface gaps are outside this batch.
 
 ## Checks
 
@@ -333,9 +345,9 @@ Credits coverage, validation of actual authored entries, attribution and slot
 checks, reactive field/RTL checks, real component construction, small-fixture
 Node evaluation of compiled dynamic `ui()` lookup, and canonical open/switch/close
 event checks without database writes. Its strict all-38/all-182 release gate
-reports missing effective catalog entries and is expected to fail until the
-remaining translations are authored. That original gate is unchanged and has not
-been rerun in this bounded batch.
+reports missing effective catalog entries. With the Telugu rows registered, the
+expected result is zero missing locale/source pairs; the original gate is
+unchanged and has not been rerun in this bounded batch.
 
 `app/test_policy_russian_urdu_translation.py` independently checks exact literal
 85/51-field rows for precisely two locales (272 fields), runtime merged safety
@@ -633,7 +645,28 @@ authored, 6,409 effective and 507 missing**. Its four focused checks are verifie
 passed. The unconditional attribution guard remains intact; one agreement
 paragraph was repaired to retain Go and Help, and metric-unit recognition now
 requires a numeric boundary. This bounded batch does not replace or waive the
-unchanged strict all-38/all-182 release gate.
+  unchanged strict all-38/all-182 release gate.
+
+`app/test_policy_nepali_translation.py` supplies four focused checks for the
+literal 85/41/51-field Nepali rows, full merged safety, all 182 authored/effective
+sources, preserved Credits, source-bound privacy and legal clauses, and progress
+invariants. All four checks are verified passed at **6,568 authored, 6,578
+effective and 338 missing**.
+
+`app/test_policy_tamil_translation.py` supplies four focused checks for the
+literal 85/41/51-field Tamil rows, complete merged safety, all 182 authored and
+effective sources, preserved Credits, source-bound safety and legal clauses, and
+progress invariants. All four checks are verified passed at **6,742 authored,
+6,747 effective and 169 missing**. One fixture-only synonym repair changed no
+native Tamil data.
+
+`app/test_policy_telugu_translation.py` adds four focused checks for pure literal
+85/41/51-field Telugu rows, native-script full fields, attribution and placeholder
+validation, proper names, numeric facts, anti-summary bounds, complete merged
+safety, location and legal safeguards, unchanged Credits, and global totals. The
+expected Telugu totals are **6,916 authored, 6,916 effective and 0 missing**;
+these checks and the all-38-locale final coverage gate are pending. This batch
+does not claim independent human linguistic or legal review.
 
 The original strict all-38/all-182 release gate is unchanged. No human
 linguistic/legal review or legal certification is claimed.

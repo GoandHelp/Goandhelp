@@ -283,7 +283,7 @@ class TamilPolicyTranslationTests(unittest.TestCase):
         )
         self.assertIn("துல்லியமான அட்சரேகை மற்றும் தீர்க்கரேகையை", live_point)
         self.assertIn("எல்லாப் பயனர்களுக்கும்", live_point)
-        self.assertIn("மங்கலான வட்டமோ அக்கம்பக்கமோ அல்ல", live_point)
+        self.assertIn("தோராயமான வட்டமோ அக்கம்பக்கமோ அல்ல", live_point)
 
         age_privacy = lookup(
             privacy, "privacy", "Go and Help is for people aged 16"
