@@ -1,6 +1,12 @@
 # Policy document translation coverage
 
-## Status: partial — not the completed 39-language deliverable
+## Status: policy catalog coverage verified — responsive/full-reader and wider UI review pending
+
+Policy catalog coverage is verified for all 182 sources in all 38 non-English
+Settings locales: **6,916 authored / 6,916 effective / 0 missing**. Telugu's four
+focused checks and the original unchanged strict all-38/all-182 release gate
+passed. This is not completion of the entire 39-language UI deliverable or plan;
+responsive, full-reader browser and wider interface review remain pending.
 
 The canonical English content in `app/policies.py` is unchanged. The inventory
 contains 182 distinct sources from the four visible documents after the complete
@@ -316,9 +322,10 @@ Verified progress is **6,394
   translations, including all 51 merged safety fields. The exact Telugu Credits
   date is reused, with native Telugu for generic controls and native annual-pass
   wording; the established Telugu Credits title and all eight Credits entries
-  remain unchanged. Expected totals are **6,916 authored, 6,916 effective and
-  0 missing**, pending the four focused Telugu checks and the final all-locale
-  coverage gate. No independent human linguistic or legal review is claimed.
+  remain unchanged. Verified totals are **6,916 authored, 6,916 effective and
+  0 missing**. All four focused Telugu checks and the original unchanged strict
+  all-38/all-182 release gate passed. No independent human linguistic or legal
+  review is claimed.
 
 Verified checkpoints: Chinese **5,002 / 5,057 / 1,859** (27 complete locales),
 Bengali **5,176 / 5,226 / 1,690** (28), Gujarati **5,350 / 5,395 / 1,521**
@@ -329,14 +336,15 @@ effective / missing pairs. Marathi's fixture-only spelling repair changed no
 native text. Burmese is verified at **6,394 / 6,409 / 507** (35 complete locales);
 Nepali at **6,568 / 6,578 / 338** (36); and Tamil at **6,742 / 6,747 / 169**
 (37). Tamil's fixture-only synonym repair changed no native data. Telugu is
-implemented with expected **6,916 / 6,916 / 0** authored / effective / missing
-pairs; its four focused checks and the new final global coverage gate are pending.
-The 37 completed locales remain complete, with Telugu expected to complete all
+verified at **6,916 / 6,916 / 0** authored / effective / missing pairs; its four
+focused checks and the original unchanged strict all-38/all-182 release gate
+passed. All 38 non-English locales have complete policy catalog coverage.
 38 locales. Progress guards do not require other locales to remain incomplete;
 reader chrome is excluded. `Credits` is a documented natural-language
 coincidence, not a paragraph fallback. Native effective Credits titles are
-preserved separately from authored titles. Coverage remains partial for the
-39-language deliverable; wider interface gaps are outside this batch.
+preserved separately from authored titles. Policy catalog coverage is verified;
+responsive/full-reader and wider UI review remain pending for the 39-language
+deliverable. Wider interface gaps are outside this batch.
 
 ## Checks
 
@@ -345,9 +353,11 @@ Credits coverage, validation of actual authored entries, attribution and slot
 checks, reactive field/RTL checks, real component construction, small-fixture
 Node evaluation of compiled dynamic `ui()` lookup, and canonical open/switch/close
 event checks without database writes. Its strict all-38/all-182 release gate
-reports missing effective catalog entries. With the Telugu rows registered, the
-expected result is zero missing locale/source pairs; the original gate is
-unchanged and has not been rerun in this bounded batch.
+reports missing effective catalog entries. With the Telugu rows registered,
+`test_all_38_non_english_locales_have_all_182_sources` passed unchanged:
+**6,916 / 6,916 / 0** authored / effective / missing pairs. This verified prior
+result is recorded here; completed locale tests were not repeated in the
+saved-item catalog batch.
 
 `app/test_policy_russian_urdu_translation.py` independently checks exact literal
 85/51-field rows for precisely two locales (272 fields), runtime merged safety
@@ -640,7 +650,7 @@ space-delimited word ratios; all 182 authored/effective sources; original and
 effective Credits preservation with the frozen Credits checksum; all merged
 safety fields and source-bound privacy, location-mode, age, emergency, renewal,
 cancellation, refund, liability and local-consumer-law clauses; progress-safe
-totals; and the frozen canonical English checksum. Expected progress is **6,394
+totals; and the frozen canonical English checksum. Verified progress is **6,394
 authored, 6,409 effective and 507 missing**. Its four focused checks are verified
 passed. The unconditional attribution guard remains intact; one agreement
 paragraph was repaired to retain Go and Help, and metric-unit recognition now
@@ -664,9 +674,10 @@ native Tamil data.
 85/41/51-field Telugu rows, native-script full fields, attribution and placeholder
 validation, proper names, numeric facts, anti-summary bounds, complete merged
 safety, location and legal safeguards, unchanged Credits, and global totals. The
-expected Telugu totals are **6,916 authored, 6,916 effective and 0 missing**;
-these checks and the all-38-locale final coverage gate are pending. This batch
-does not claim independent human linguistic or legal review.
+verified Telugu totals are **6,916 authored, 6,916 effective and 0 missing**;
+all four focused checks and the original unchanged strict all-38/all-182 release
+gate passed. Responsive/full-reader and wider UI review remain pending. This
+batch does not claim independent human linguistic or legal review.
 
 The original strict all-38/all-182 release gate is unchanged. No human
 linguistic/legal review or legal certification is claimed.

@@ -7,6 +7,12 @@ from app.interface_catalog_settings_extra_languages import (
     ADDITIONAL_SETTINGS_CATALOGS,
 )
 from app.interface_catalog_paywall import PAYWALL_CATALOGS, PAYWALL_KEYS
+from app.interface_catalog_saved_items import (
+    SAVED_ITEMS_CATALOGS,
+    SAVED_ITEMS_KEYS,
+    SAVED_ITEMS_EXTRA_CATALOGS,
+    SAVED_ITEMS_EXTRA_KEYS,
+)
 from app.policy_catalog import POLICY_CATALOGS, POLICY_TRANSLATED_KEYS
 
 from app.interface_catalog_forum import FORUM_LABEL_CATALOGS, FORUM_LABEL_KEYS
@@ -778,6 +784,16 @@ for _language, _entries in PAYWALL_CATALOGS.items():
     for _key, _value in _entries.items():
         _target_catalog.setdefault(_key, _value)
 
+for _catalogs in (SAVED_ITEMS_CATALOGS, SAVED_ITEMS_EXTRA_CATALOGS):
+    for _language, _entries in _catalogs.items():
+        _target_catalog = (
+            ADDITIONAL_SETTINGS_CATALOGS[_language]
+            if _language in ADDITIONAL_SETTINGS_CATALOGS
+            else CATALOGS[_language]
+        )
+        for _key, _value in _entries.items():
+            _target_catalog.setdefault(_key, _value)
+
 COMPLETE_KEYS: tuple[str, ...] = tuple(
     dict.fromkeys(
         [
@@ -853,6 +869,8 @@ COMPLETE_KEYS: tuple[str, ...] = tuple(
             *REMAINING_ACTIONS_KEYS,
             *POLICY_TRANSLATED_KEYS,
             *PAYWALL_KEYS,
+            *SAVED_ITEMS_KEYS,
+            *SAVED_ITEMS_EXTRA_KEYS,
             "clear",
             "optional",
         ]

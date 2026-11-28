@@ -2,6 +2,28 @@
 
 Status: **not exhaustively audited**. The translation-coverage checklist item remains unchecked. No screen-wide completeness or linguistic-review sign-off is claimed.
 
+## Saved-item copy checkpoint
+
+`app/interface_catalog_saved_items.py` supplies 20 fixed/static and date-template
+keys × 38 non-English Settings locales (760 literal fields), plus 14 Russian/Urdu
+helper entries (seven keys × two locales). Existing helper translations in the
+36 base locales are not regenerated or overwritten; both groups use additive
+`setdefault` registration and English remains the source identity. The literal
+`{date}` slot and 255-character hint are preserved.
+
+`app.test_saved_items_translation.SavedItemsTranslationTests` supplies four
+focused checks; **execution is PENDING**. The supplied missing-catalog candidate
+baseline is **163**; **143 is the expected count** after the 20 saved-item
+occurrences are resolved, not a verified after-count or global test assertion.
+Backend feedback, `_notice`, dynamic chips and other groups represented in the
+163-candidate baseline remain pending outside this bounded batch. Neither the
+first translation item nor the wider audit item is complete.
+
+Saved-item component code, raw member notes/titles/locations/summaries/dates,
+callbacks, limits, loading/busy and accessibility behavior are unchanged. No
+account, database, API, provider, navigation, assets or design changes are made.
+Independent linguistic and responsive/RTL browser review remain pending.
+
 ## Completed source groups
 
 The selected-key manifest has been expanded beyond the original 162 fixed source keys. Each key explicitly included in that manifest is populated for every one of the 36 currently offered non-English locales; this is not a manifest of all visible app copy. English remains the original source. The existing language choices and saved preferences are unchanged. Existing legacy Hausa catalog compatibility is retained without adding a language choice.
