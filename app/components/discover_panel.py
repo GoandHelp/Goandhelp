@@ -1063,14 +1063,14 @@ def group_request_choice(post: dict[str, str]) -> rx.Component:
         rx.el.span(
             rx.cond(
                 DiscoveryState.selected_post["id"] == post["id"],
-                "Viewing this request",
+                ui("Viewing this request"),
                 post["title"],
             ),
             class_name="min-w-0 flex-1 text-left text-sm font-semibold",
         ),
         rx.icon("chevron-right", class_name="size-4 shrink-0"),
         type="button",
-        aria_label=f"Open {post['title']}",
+        aria_label=ui_template("Open {title}", "title", post["title"]),
         on_click=lambda: DiscoveryState.select_post(post["id"]),
         class_name=rx.cond(
             DiscoveryState.selected_post["id"] == post["id"],
@@ -1116,7 +1116,13 @@ def job_row(group: ListPostGroup, **props) -> rx.Component:
             aria_expanded=group["ids"].contains(
                 DiscoveryState.selected_post["id"]
             ),
-            aria_label=f"Open {group['post']['title']} from {group['poster_name']}",
+            aria_label=ui_template_multi(
+                "Open {title} from {name}",
+                {
+                    "title": group["post"]["title"],
+                    "name": group["poster_name"],
+                },
+            ),
             on_click=lambda: DiscoveryState.select_post(group["post"]["id"]),
             class_name="flex w-full items-center gap-3 rounded-2xl bg-white px-3 py-3 text-left hover:bg-[#fff7e8]",
         ),
@@ -1130,12 +1136,12 @@ def job_list() -> rx.Component:
         rx.el.h3(
             rx.match(
                 DiscoveryState.list_post_groups.length(),
-                (0, rx.el.span("No people need help nearby")),
+                (0, rx.el.span(ui("No people need help nearby"))),
                 (
                     1,
                     rx.el.span(
                         rx.el.span("1", class_name="text-[#e08b12]"),
-                        " person who needs help",
+                        ui(" person who needs help"),
                     ),
                 ),
                 rx.el.span(
@@ -1143,13 +1149,13 @@ def job_list() -> rx.Component:
                         DiscoveryState.list_post_groups.length(),
                         class_name="text-[#e08b12]",
                     ),
-                    " people who need help",
+                    ui(" people who need help"),
                 ),
             ),
             class_name="mb-0.5 w-full text-center text-xl sm:text-2xl font-bold tracking-tight text-[#111827]",
         ),
         rx.el.p(
-            "in your selected area",
+            ui("in your selected area"),
             class_name="mb-2 text-center text-xs font-medium text-[#6b7280]",
         ),
         rx.cond(
@@ -1178,14 +1184,16 @@ def job_list() -> rx.Component:
                         class_name="h-6 w-6 text-[#404040] mb-2",
                     ),
                     rx.el.p(
-                        "No jobs nearby right now",
+                        ui("No jobs nearby right now"),
                         class_name="text-sm font-semibold text-[#404040]",
                     ),
                     rx.el.p(
                         rx.cond(
                             DiscoveryState.viewport_ready,
-                            "Move the map to find more requests in view.",
-                            "Waiting for the map to locate visible requests.",
+                            ui("Move the map to find more requests in view."),
+                            ui(
+                                "Waiting for the map to locate visible requests."
+                            ),
                         ),
                         class_name="text-sm font-medium text-[#404040] mt-1",
                     ),
@@ -1282,7 +1290,7 @@ def request_action_stack(context: str | rx.Var[str]) -> rx.Component:
             "relative z-40",
         ),
         role="group",
-        aria_label="Share or bookmark this help request",
+        aria_label=ui("Share or bookmark this help request"),
         class_name="relative ml-auto flex w-fit shrink-0 flex-row items-center gap-2",
     )
 
@@ -1299,13 +1307,17 @@ def accept_section() -> rx.Component:
                         class_name="h-4 w-4 text-black",
                     ),
                     rx.el.p(
-                        "You accepted this job",
+                        ui("You accepted this job"),
                         class_name="text-sm font-semibold text-black",
                     ),
                     class_name="flex items-center gap-2",
                 ),
                 rx.el.p(
-                    f"A conversation with {DiscoveryState.selected_post['poster_name']} is open — agree the details there.",
+                    ui_template(
+                        "A conversation with {name} is open — agree the details there.",
+                        "name",
+                        DiscoveryState.selected_post["poster_name"],
+                    ),
                     class_name="text-sm font-medium text-black mt-1 leading-relaxed",
                 ),
                 class_name="w-full rounded-2xl border border-[#fba922] bg-[#fba922] p-4",
@@ -1315,7 +1327,7 @@ def accept_section() -> rx.Component:
             "pending",
             rx.el.div(
                 rx.el.p(
-                    "Your offer is waiting for a response",
+                    ui("Your offer is waiting for a response"),
                     class_name="text-sm font-semibold text-[#e08b12]",
                 ),
                 class_name="w-full rounded-2xl border border-[#d4d4d4] bg-[#fff7e8] p-4",
@@ -1325,7 +1337,7 @@ def accept_section() -> rx.Component:
             DiscoveryState.selected_post["poster_id"].to_string()
             == AuthState.subscriber_id,
             rx.el.p(
-                "This is your request",
+                ui("This is your request"),
                 class_name="text-center text-sm font-medium text-[#6b7280]",
             ),
             offer_help_section(),
@@ -1354,7 +1366,7 @@ def offer_estimates() -> rx.Component:
             rx.el.div(
                 rx.el.label(
                     rx.icon("coins", class_name="h-4 w-4 text-[#e08b12]"),
-                    "Give your cost estimate",
+                    ui("Give your cost estimate"),
                     html_for="offer-price",
                     class_name="flex items-center justify-center gap-2 text-center text-sm font-bold text-[#111827]",
                 ),
@@ -1385,7 +1397,7 @@ def offer_estimates() -> rx.Component:
             rx.el.div(
                 rx.el.p(
                     rx.icon("hourglass", class_name="h-4 w-4 text-[#e08b12]"),
-                    "Give your duration estimate",
+                    ui("Give your duration estimate"),
                     class_name="flex items-center justify-center gap-2 text-center text-sm font-bold text-[#111827]",
                 ),
                 rx.el.div(
@@ -1401,7 +1413,7 @@ def offer_estimates() -> rx.Component:
                                 id="offer-hours",
                                 value=DiscoveryState.offer_hours,
                                 on_change=DiscoveryState.set_offer_hours,
-                                aria_label="Hours of help",
+                                aria_label=ui("Hours of help"),
                                 class_name="w-20 appearance-none rounded-xl border border-gray-300 bg-white py-2 pl-3 pr-7 text-center text-[#111827]",
                             ),
                             rx.icon(
@@ -1429,7 +1441,7 @@ def offer_estimates() -> rx.Component:
                                 id="offer-minutes",
                                 value=DiscoveryState.offer_minutes,
                                 on_change=DiscoveryState.set_offer_minutes,
-                                aria_label="Minutes of help",
+                                aria_label=ui("Minutes of help"),
                                 class_name="w-20 appearance-none rounded-xl border border-gray-300 bg-white py-2 pl-3 pr-7 text-center text-[#111827]",
                             ),
                             rx.icon(
@@ -1449,7 +1461,8 @@ def offer_estimates() -> rx.Component:
                 ),
                 rx.el.div(
                     rx.el.span(
-                        "For", class_name="text-sm font-medium text-[#404040]"
+                        ui("For"),
+                        class_name="text-sm font-medium text-[#404040]",
                     ),
                     rx.el.div(
                         rx.el.select(
@@ -1461,7 +1474,7 @@ def offer_estimates() -> rx.Component:
                             ),
                             value=DiscoveryState.offer_period_count,
                             on_change=DiscoveryState.set_offer_period_count,
-                            aria_label="Number of days, weeks or months",
+                            aria_label=ui("Number of days, weeks or months"),
                             class_name="w-16 appearance-none rounded-xl border border-gray-300 bg-white py-2 pl-2 pr-6 text-center text-[#111827]",
                         ),
                         rx.icon(
@@ -1477,7 +1490,7 @@ def offer_estimates() -> rx.Component:
                             rx.el.option(ui("Month"), value="months"),
                             value=DiscoveryState.offer_period_unit,
                             on_change=DiscoveryState.set_offer_period_unit,
-                            aria_label="Duration period unit",
+                            aria_label=ui("Duration period unit"),
                             class_name="appearance-none rounded-xl border border-gray-300 bg-white py-2 pl-3 pr-9 text-sm text-[#111827]",
                         ),
                         rx.icon(
@@ -1515,14 +1528,14 @@ def offer_help_section() -> rx.Component:
         rx.el.div(
             rx.icon("send", class_name="h-4 w-4 text-[#e08b12]"),
             rx.el.p(
-                "Offer how you can help",
+                ui("Offer how you can help"),
                 class_name="text-sm font-bold text-[#000000]",
             ),
             class_name="flex items-center justify-center gap-2 text-center",
         ),
         rx.el.textarea(
             default_value=DiscoveryState.offer_draft,
-            aria_label="Offer how you can help",
+            aria_label=ui("Offer how you can help"),
             rows="4",
             on_change=DiscoveryState.set_offer_draft.debounce(300),
             class_name="mt-3 w-full rounded-xl border border-[#fba922] bg-white p-3 text-[#111827] resize-y leading-relaxed",
@@ -1566,13 +1579,13 @@ def direct_help_section() -> rx.Component:
             rx.el.div(
                 rx.icon("mail", class_name="h-4 w-4 text-[#b86e08]"),
                 rx.el.p(
-                    "Ask this helper directly",
+                    ui("Ask this helper directly"),
                     class_name="text-sm font-bold text-[#000000]",
                 ),
                 rx.el.button(
                     rx.icon("x", class_name="h-3.5 w-3.5"),
                     type="button",
-                    aria_label="Close the direct request composer",
+                    aria_label=ui("Close the direct request composer"),
                     on_click=DiscoveryState.close_direct_help,
                     class_name="ml-auto flex size-7 items-center justify-center rounded-full border border-[#d4d4d4] bg-white text-[#404040] transition-colors hover:text-[#b86e08]",
                 ),
@@ -1597,18 +1610,18 @@ def direct_help_section() -> rx.Component:
                         ),
                         rx.el.div(
                             rx.el.label(
-                                "Which help request?",
+                                ui("Which help request?"),
                                 html_for="direct-help-request",
                                 class_name="block text-sm font-semibold text-[#111827]",
                             ),
                             rx.el.p(
-                                "Your active requests – required",
+                                ui("Your active requests – required"),
                                 class_name="mb-2 text-xs text-[#404040]",
                             ),
                             rx.el.div(
                                 rx.el.select(
                                     rx.el.option(
-                                        "Choose a help request",
+                                        ui("Choose a help request"),
                                         value="",
                                     ),
                                     rx.foreach(
@@ -1680,7 +1693,7 @@ def direct_help_section() -> rx.Component:
                         ),
                         rx.el.button(
                             rx.icon("notebook-pen", class_name="h-4 w-4"),
-                            "Post a help request",
+                            ui("Post a help request"),
                             type="button",
                             on_click=DiscoveryState.go_to_ask_for_help,
                             class_name="mt-3 flex w-fit items-center gap-2 rounded-xl bg-[#e08b12] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#b86e08]",
@@ -1693,7 +1706,7 @@ def direct_help_section() -> rx.Component:
         ),
         rx.el.button(
             rx.icon("mail", class_name="h-4 w-4"),
-            "Request Direct help",
+            ui("Request Direct help"),
             type="button",
             on_click=DiscoveryState.open_direct_help,
             class_name="mx-auto flex w-fit items-center justify-center gap-2 rounded-xl bg-[#e08b12] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#b86e08]",
@@ -1841,7 +1854,11 @@ def detail_body() -> rx.Component:
                 rx.el.div(
                     rx.icon("send", class_name="h-4 w-4 text-[#e08b12]"),
                     rx.el.p(
-                        f"Message to {DiscoveryState.thread_with}",
+                        ui_template(
+                            "Message to {name}",
+                            "name",
+                            DiscoveryState.thread_with,
+                        ),
                         class_name="text-sm font-semibold text-black",
                     ),
                     class_name="flex items-center gap-2",
@@ -1862,7 +1879,9 @@ def detail_body() -> rx.Component:
 def passport_photo(photo_path: rx.Var[str]) -> rx.Component:
     return rx.image(
         src=rx.get_upload_url(photo_path),
-        alt=f"Photo of {DiscoveryState.selected_post['title']}",
+        alt=ui_template(
+            "Photo of {title}", "title", DiscoveryState.selected_post["title"]
+        ),
         class_name="min-w-full w-full aspect-square object-cover shrink-0 snap-center bg-[#f5f5f5]",
         key=photo_path,
     )
@@ -1877,7 +1896,7 @@ def passport_photos() -> rx.Component:
                     DiscoveryState.selected_post["photos"], passport_photo
                 ),
                 role="region",
-                aria_label="Request photos — swipe to browse",
+                aria_label=ui("Request photos — swipe to browse"),
                 tab_index=0,
                 class_name="flex w-full min-w-0 overflow-x-auto touch-pan-x snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-[#fba922]",
                 key=DiscoveryState.selected_post["id"],
@@ -1897,7 +1916,7 @@ def detail_panel() -> rx.Component:
                     rx.el.button(
                         rx.icon("x", class_name="h-4 w-4"),
                         type="button",
-                        aria_label="Close details",
+                        aria_label=ui("Close details"),
                         on_click=DiscoveryState.clear_selection,
                         class_name="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#f7d9a0] bg-[#fff7e8] text-[#b86e08] transition-colors hover:bg-[#ffedcc] focus-visible:ring-2 focus-visible:ring-[#e08b12]",
                     ),
@@ -1920,7 +1939,9 @@ def detail_panel() -> rx.Component:
                                     group_request_choice,
                                 ),
                                 role="group",
-                                aria_label="Choose another request from this poster",
+                                aria_label=ui(
+                                    "Choose another request from this poster"
+                                ),
                                 class_name="flex w-full flex-col gap-1 pr-10",
                             ),
                             rx.fragment(),
@@ -1934,7 +1955,7 @@ def detail_panel() -> rx.Component:
             ),
             role="dialog",
             aria_modal=False,
-            aria_label="Member and request details",
+            aria_label=ui("Member and request details"),
             class_name="fixed inset-0 z-[50] h-dvh w-full overflow-y-auto overscroll-contain rounded-none bg-white bg-[url('/background_portrait_mobile.png')] bg-cover bg-center pb-[env(safe-area-inset-bottom)] text-[#111827]",
         ),
         rx.fragment(),

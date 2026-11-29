@@ -114,15 +114,52 @@ provider, privacy, mode values, classes, icons, geometry and responsive design
 are unchanged.
 
 `app.test_membership_map_copy_translation.MembershipMapCopyTranslationTests`
-supplies three focused catalog/runtime/component checks, PENDING. The observed
-108-candidate inventory is this continuation's baseline; its future after-count
-is PENDING and is neither asserted nor a global coverage measure. The earlier
-base-36 audit does not establish Russian/Urdu completeness; the new group checks
-all 38 non-English Settings locales. This is not exhaustive app/native-copy
-review or independent linguistic/legal certification. Broader UI, dynamic
-metadata/state feedback/helpers, embedded controls and browser/RTL review remain
-pending. Both first translation and wider audit checklist items remain OPEN; no
-plan status changes.
+supplies three focused catalog/runtime/component checks, VERIFIED with all three
+passing in the supplied run. The observed inventory moved from 108 to 85 reported
+candidates after this membership/map group; the count is a non-exhaustive static
+observation, not an assertion or global coverage measure. The earlier base-36
+audit does not establish Russian/Urdu completeness; the group checks all 38
+non-English Settings locales. This is not exhaustive app/native-copy review or
+independent linguistic/legal certification. Broader UI, dynamic metadata/state
+feedback/helpers, embedded controls and browser/RTL review remain pending. Both
+first translation and wider audit checklist items remain OPEN; no plan status
+changes.
+
+## Discovery detail, list, offer and direct-request copy continuation
+
+`app/interface_catalog_discovery_detail_copy.py` adds 34 exact fixed sources for
+all 38 non-English Settings locales (1,292 authored entries), plus four Russian
+and Urdu-only entries for the existing `For` and `Duration period unit` keys.
+The two count suffixes keep their canonical leading spaces; native suffix text is
+inserted after the existing colored numeric span, with the existing 0/1/many
+selection unchanged. Five templates retain exact `{title}` / `{name}` slots and
+insert member-authored values literally. Registration is additive with
+`setdefault`, including Russian/Urdu catalogs, and the existing base-36 values
+for the two extra keys are preserved. English remains source identity.
+
+The bounded reactive wiring covers selected-request labels and accessible
+open-actions, the list headings/empty states/map guidance, share/bookmark group
+label, accepted/pending/own-request display copy, offer labels and accessibility
+text, direct-request static controls, detail conversation labels, and request
+photo accessibility. Member names/titles, descriptions, locations, languages,
+photos, currencies, period values, drafts and all request data remain untouched.
+Count styling and branching, select values, form IDs, validation, callbacks,
+status/eligibility guards, classes, geometry, filters, map/provider behavior and
+feedback state are unchanged. The latest two visual fixes remain unchanged: the
+shared circular single-user avatar is retained and no guest-map status blob is
+reintroduced; the supplied checks recorded two visual-fix tests passing and a
+signed-out root-map screenshot review.
+
+`app.test_discovery_detail_copy_translation.DiscoveryDetailCopyTranslationTests`
+supplies three focused catalog/compiled-Node/component checks. The new test run
+is PENDING, as is the future inventory count against the observed 85-candidate
+baseline; neither result is asserted here. These exact 38 non-English catalog
+entries and English identity are scoped checks, not certification of every
+existing key in all 39 Settings locales. Profile metrics, community, saved-item
+and policy groups are untouched. Dynamic backend notice/validation/error
+feedback, request metadata, helper/provider labels, browser/map-engine copy,
+linguistic review and responsive/RTL browser verification remain pending. Both
+global translation and audit checklist items remain OPEN; no plan status changes.
 
 ## Completed source groups
 

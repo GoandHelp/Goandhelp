@@ -16,10 +16,7 @@ from app.components.header import (
 )
 from app.components.openfreemap import open_free_map
 from app.components.map_loading import map_loading_logo
-from app.components.guest_filters import (
-    guest_filter_drawer,
-    guest_filter_status,
-)
+from app.components.guest_filters import guest_filter_drawer
 from app.components.map_utility_icon import map_utility_icon
 from app.components.verification_notice import verification_notice
 from app.states.auth_state import AuthState
@@ -401,10 +398,7 @@ def guest_map_canvas() -> rx.Component:
         rx.cond(
             GuestMapState.search_expanded,
             guest_filter_drawer(),
-            rx.el.div(
-                guest_filter_status(),
-                class_name="pointer-events-none absolute top-24 left-3 z-20 max-w-[calc(100%-1.5rem)] rounded-xl bg-white/95 px-3 py-1.5 [&_button]:pointer-events-auto",
-            ),
+            rx.fragment(),
         ),
         guest_map_brand_lockup(),
         guest_control_stack(),

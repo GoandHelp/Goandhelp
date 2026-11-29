@@ -1,5 +1,5 @@
 import reflex as rx
-from app.avatars import animal_avatar
+from app.avatars import USER_AVATAR, animal_avatar
 
 from app.interface_i18n import ui
 from app.components.notification_badge import activity_dot
@@ -100,10 +100,10 @@ def profile_button(loading: bool = False) -> rx.Component:
                         "size-[36px] min-w-[36px] min-h-[36px] aspect-square rounded-full bg-white border-0 object-cover shrink-0",
                     ),
                 ),
-                rx.icon(
-                    "circle-user-round",
-                    stroke_width=1.75,
-                    class_name="h-[36px] w-[36px] shrink-0",
+                rx.image(
+                    src=USER_AVATAR,
+                    alt=ui("Your profile photo"),
+                    class_name="size-[36px] min-w-[36px] min-h-[36px] aspect-square rounded-full bg-white border-0 object-cover shrink-0",
                 ),
             ),
             class_name="gah-profile-avatar-slot relative flex size-[36px] min-w-[36px] min-h-[36px] aspect-square shrink-0 rounded-full overflow-visible items-center justify-center",
