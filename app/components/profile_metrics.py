@@ -6,6 +6,7 @@ comes from `ProfileMetricsState`, which gates each query server-side.
 
 import reflex as rx
 
+from app.interface_i18n import ui, ui_template, ui_template_multi
 from app.components.disclosure import disclosure_arrow
 from app.filter_categories import FilterCategory
 from app.states.membership_state import MembershipState
@@ -32,11 +33,11 @@ def metrics_block_heading(
         rx.el.span(rx.icon(icon, class_name="h-4 w-4"), class_name=TILE),
         rx.el.div(
             rx.el.h3(
-                title,
+                ui(title),
                 class_name="text-sm font-bold tracking-tight text-[#111827]",
             ),
             rx.el.p(
-                note,
+                ui(note),
                 class_name="mt-0.5 text-[11px] font-medium leading-relaxed text-[#4b5563]",
             ),
             class_name="min-w-0 flex-1",
@@ -47,8 +48,18 @@ def metrics_block_heading(
 
 def empty_note(message: str) -> rx.Component:
     return rx.el.p(
-        message,
+        ui(message),
         class_name="mt-3 w-full rounded-2xl border border-dashed border-[#e5e5e5] bg-white px-4 py-4 text-[12px] font-semibold text-[#4b5563]",
+    )
+
+
+def localized_scope(
+    has_location: rx.Var[bool], radius: rx.Var[int]
+) -> rx.Var[str]:
+    return rx.cond(
+        has_location & (radius > 0),
+        ui_template("Within {radius} km", "radius", radius.to_string()),
+        ui("Worldwide"),
     )
 
 
@@ -83,7 +94,7 @@ def radius_slider(
             max=str(MAX_RADIUS_KM),
             step="10",
             value=value.to_string(),
-            aria_label=label,
+            aria_label=ui(label),
             aria_valuemin=MIN_RADIUS_KM,
             aria_valuemax=MAX_RADIUS_KM,
             aria_valuenow=value,
@@ -98,8 +109,10 @@ def radius_slider(
             rx.el.span(
                 rx.cond(
                     value > 0,
-                    f"{value} km radius",
-                    "No radius limit (worldwide)",
+                    ui_template(
+                        "{radius} km radius", "radius", value.to_string()
+                    ),
+                    ui("No radius limit (worldwide)"),
                 ),
                 class_name="text-[11px] font-bold text-[#111827]",
             ),
@@ -113,7 +126,9 @@ def radius_slider(
     )
 
 
-def ranked_row(row: RankRow, index: rx.Var[int]) -> rx.Component:
+def ranked_row(
+    row: RankRow, index: rx.Var[int], translate_label: bool = True
+) -> rx.Component:
     return rx.el.li(
         rx.el.div(
             rx.el.span(
@@ -121,7 +136,7 @@ def ranked_row(row: RankRow, index: rx.Var[int]) -> rx.Component:
                 class_name="w-5 shrink-0 text-[11px] font-bold text-[#4b5563]",
             ),
             rx.el.span(
-                row["label"],
+                rx.cond(translate_label, ui(row["label"]), row["label"]),
                 class_name="min-w-0 flex-1 truncate text-[13px] font-bold text-[#111827]",
             ),
             rx.el.span(
@@ -141,9 +156,14 @@ def ranked_row(row: RankRow, index: rx.Var[int]) -> rx.Component:
     )
 
 
-def ranked_list(rows: rx.Var[list[RankRow]]) -> rx.Component:
+def ranked_list(
+    rows: rx.Var[list[RankRow]], translate_label: bool = True
+) -> rx.Component:
     return rx.el.ul(
-        rx.foreach(rows, lambda row, index: ranked_row(row, index)),
+        rx.foreach(
+            rows,
+            lambda row, index: ranked_row(row, index, translate_label),
+        ),
         class_name="mt-2 flex w-full flex-col divide-y divide-[#e5e5e5]",
     )
 
@@ -156,7 +176,7 @@ def request_row(row: RequestViewRow) -> rx.Component:
                 class_name="min-w-0 flex-1 truncate text-[13px] font-bold text-[#111827]",
             ),
             rx.el.span(
-                row["status_label"],
+                ui(row["status_label"]),
                 class_name="w-fit shrink-0 rounded-full bg-[#e7f0ff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#e08b12]",
             ),
             class_name="flex w-full items-center gap-2",
@@ -165,7 +185,7 @@ def request_row(row: RequestViewRow) -> rx.Component:
             rx.el.span(
                 rx.icon("eye", class_name="h-3.5 w-3.5"),
                 rx.el.span(row["views"], class_name="font-bold tabular-nums"),
-                rx.el.span("views", class_name="font-semibold"),
+                rx.el.span(ui("views"), class_name="font-semibold"),
                 class_name="flex items-center gap-1.5 text-[12px] text-[#4b5563]",
             ),
             rx.el.span(
@@ -173,7 +193,9 @@ def request_row(row: RequestViewRow) -> rx.Component:
                 rx.el.span(
                     row["competitors"], class_name="font-bold tabular-nums"
                 ),
-                rx.el.span("similar open requests", class_name="font-semibold"),
+                rx.el.span(
+                    ui("similar open requests"), class_name="font-semibold"
+                ),
                 class_name="flex items-center gap-1.5 text-[12px] text-[#4b5563]",
             ),
             class_name="mt-1 flex w-full flex-wrap items-center gap-x-4 gap-y-1",
@@ -189,13 +211,13 @@ def stat_tile(
         rx.el.div(
             rx.el.span(rx.icon(icon, class_name="h-4 w-4"), class_name=TILE),
             rx.el.p(
-                label,
+                ui(label),
                 class_name="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#4b5563]",
             ),
             class_name="flex items-center gap-2.5",
         ),
         rx.el.p(
-            rx.cond(value != "", value, "No data yet"),
+            rx.cond(value != "", value, ui("No data yet")),
             class_name="mt-2 truncate text-xl font-bold tracking-tight text-[#111827]",
         ),
         rx.el.p(
@@ -207,7 +229,37 @@ def stat_tile(
 
 
 def category_choice(item: FilterCategory) -> rx.Component:
-    return rx.el.option(item["label"], value=item["value"])
+    return rx.el.option(ui(item["label"]), value=item["value"])
+
+
+def age_note(
+    label: rx.Var[str],
+    sample: rx.Var[int],
+    empty_source: str,
+    template_source: str,
+) -> rx.Var[str]:
+    return rx.cond(
+        label == "",
+        ui(empty_source),
+        ui_template(template_source, "count", sample.to_string()),
+    )
+
+
+def nationality_note(
+    nationality: rx.Var[str],
+    sample: rx.Var[int],
+    count: rx.Var[int],
+    empty_source: str,
+    template_source: str,
+) -> rx.Var[str]:
+    return rx.cond(
+        nationality == "",
+        ui(empty_source),
+        ui_template_multi(
+            template_source,
+            {"sample": sample.to_string(), "count": count.to_string()},
+        ),
+    )
 
 
 def views_block() -> rx.Component:
@@ -221,7 +273,10 @@ def views_block() -> rx.Component:
             "metrics-competitor-radius",
             "Competitor radius",
             ProfileMetricsState.competitor_radius_km,
-            ProfileMetricsState.competitor_scope_label,
+            localized_scope(
+                ProfileMetricsState.has_location,
+                ProfileMetricsState.competitor_radius_km,
+            ),
             ProfileMetricsState.set_competitor_radius,
         ),
         rx.cond(
@@ -251,7 +306,10 @@ def searched_categories_block() -> rx.Component:
             "metrics-search-radius",
             "Searched-category radius",
             ProfileMetricsState.search_radius_km,
-            ProfileMetricsState.search_scope_label,
+            localized_scope(
+                ProfileMetricsState.has_location,
+                ProfileMetricsState.search_radius_km,
+            ),
             ProfileMetricsState.set_search_radius,
         ),
         rx.cond(
@@ -276,7 +334,10 @@ def request_categories_block() -> rx.Component:
             "metrics-request-radius",
             "Help-request-category radius",
             ProfileMetricsState.request_radius_km,
-            ProfileMetricsState.request_scope_label,
+            localized_scope(
+                ProfileMetricsState.has_location,
+                ProfileMetricsState.request_radius_km,
+            ),
             ProfileMetricsState.set_request_radius,
         ),
         rx.cond(
@@ -297,7 +358,7 @@ def category_insights_block() -> rx.Component:
         ),
         rx.el.div(
             rx.el.label(
-                "Request category",
+                ui("Request category"),
                 html_for="metrics-category",
                 class_name="text-[11px] font-bold uppercase tracking-[0.1em] text-[#4b5563]",
             ),
@@ -309,7 +370,7 @@ def category_insights_block() -> rx.Component:
                     id="metrics-category",
                     value=ProfileMetricsState.selected_category,
                     on_change=ProfileMetricsState.set_selected_category,
-                    aria_label="Request category for metrics",
+                    aria_label=ui("Request category for metrics"),
                     class_name="h-11 w-full min-w-0 appearance-none rounded-xl border border-[#e5e5e5] bg-white px-3.5 pr-10 text-[13px] font-bold text-[#111827] focus:border-[#e08b12] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#8fb4ff]",
                 ),
                 rx.icon(
@@ -322,16 +383,20 @@ def category_insights_block() -> rx.Component:
         ),
         rx.el.div(
             rx.el.h4(
-                "Successful keywords",
+                ui("Successful keywords"),
                 class_name="text-[13px] font-bold text-[#111827]",
             ),
             rx.el.p(
-                "Words used most often in requests that reached matched or completed status, or that had an offer accepted.",
+                ui(
+                    "Words used most often in requests that reached matched or completed status, or that had an offer accepted."
+                ),
                 class_name="mt-0.5 text-[11px] font-medium leading-relaxed text-[#4b5563]",
             ),
             rx.cond(
                 ProfileMetricsState.keywords.length() > 0,
-                ranked_list(ProfileMetricsState.keywords),
+                ranked_list(
+                    ProfileMetricsState.keywords, translate_label=False
+                ),
                 empty_note(
                     "There are not enough successful requests in this "
                     "category yet to show reliable keywords."
@@ -343,26 +408,48 @@ def category_insights_block() -> rx.Component:
             stat_tile(
                 "hand-helping",
                 "Average helper age",
-                ProfileMetricsState.helper_age_label,
                 ProfileMetricsState.helper_age_note,
+                age_note(
+                    ProfileMetricsState.helper_age_label,
+                    ProfileMetricsState.helper_age_sample,
+                    "No helper birthdays shared for this category yet.",
+                    "Average age of {count} helpers",
+                ),
             ),
             stat_tile(
                 "flag",
                 "Average Helper nationality",
                 ProfileMetricsState.helper_nationality,
-                ProfileMetricsState.helper_nationality_note,
+                nationality_note(
+                    ProfileMetricsState.helper_nationality,
+                    ProfileMetricsState.helper_nationality_sample,
+                    ProfileMetricsState.helper_nationality_count,
+                    "No helper nationality recorded for this category yet.",
+                    "Most common of {sample} helpers who shared one — {count} members.",
+                ),
             ),
             stat_tile(
                 "hand-heart",
                 "Average helpee age",
                 ProfileMetricsState.helpee_age_label,
-                ProfileMetricsState.helpee_age_note,
+                age_note(
+                    ProfileMetricsState.helpee_age_label,
+                    ProfileMetricsState.helpee_age_sample,
+                    "No helpee birthdays shared for this category yet.",
+                    "Average age of {count} helpees",
+                ),
             ),
             stat_tile(
                 "globe",
                 "Average Helpee nationality",
                 ProfileMetricsState.helpee_nationality,
-                ProfileMetricsState.helpee_nationality_note,
+                nationality_note(
+                    ProfileMetricsState.helpee_nationality,
+                    ProfileMetricsState.helpee_nationality_sample,
+                    ProfileMetricsState.helpee_nationality_count,
+                    "No helpee nationality recorded for this category yet.",
+                    "Most common of {sample} helpees who shared one — {count} members.",
+                ),
             ),
             class_name="grid w-full grid-cols-1 gap-3 sm:grid-cols-2",
         ),
@@ -392,7 +479,7 @@ def metrics_body() -> rx.Component:
                 "info", class_name="mt-0.5 h-4 w-4 shrink-0 text-[#e08b12]"
             ),
             rx.el.p(
-                ProfileMetricsState.location_note,
+                ui(ProfileMetricsState.location_note),
                 class_name="text-[12px] font-semibold leading-relaxed text-[#e08b12]",
             ),
             class_name="flex w-full items-start gap-2 rounded-2xl border border-[#fff7e8] bg-[#fff7e8] px-4 py-3",
@@ -405,7 +492,7 @@ def metrics_body() -> rx.Component:
                     class_name="mt-0.5 h-4 w-4 shrink-0 text-[#e08b12]",
                 ),
                 rx.el.p(
-                    ProfileMetricsState.error,
+                    ui(ProfileMetricsState.error),
                     class_name="text-[12px] font-semibold leading-relaxed text-[#e08b12]",
                 ),
                 role="alert",
@@ -432,13 +519,13 @@ def metrics_disclosure_header() -> rx.Component:
         ),
         rx.el.span(
             rx.el.span(
-                "Metrics Information",
+                ui("Metrics Information"),
                 class_name="block text-left text-lg font-bold tracking-tight text-[#111827]",
             ),
             rx.el.span(
-                "These figures are here for one reason: to help your help "
-                "requests get answered — the right category, the right words "
-                "and the right moment.",
+                ui(
+                    "These figures are here for one reason: to help your help requests get answered — the right category, the right words and the right moment."
+                ),
                 class_name="mt-0.5 block text-left text-xs font-medium leading-relaxed text-[#4b5563]",
             ),
             class_name="min-w-0 flex-1",
@@ -473,7 +560,7 @@ def metrics_section() -> rx.Component:
                 rx.fragment(),
             ),
             on_mount=ProfileMetricsState.load_metrics,
-            aria_label="Metrics information",
+            aria_label=ui("Metrics information"),
             class_name="gah-profile-row w-full min-w-0 bg-white p-5 sm:p-6",
         ),
         rx.fragment(),

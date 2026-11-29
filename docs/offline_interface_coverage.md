@@ -151,15 +151,53 @@ reintroduced; the supplied checks recorded two visual-fix tests passing and a
 signed-out root-map screenshot review.
 
 `app.test_discovery_detail_copy_translation.DiscoveryDetailCopyTranslationTests`
-supplies three focused catalog/compiled-Node/component checks. The new test run
-is PENDING, as is the future inventory count against the observed 85-candidate
-baseline; neither result is asserted here. These exact 38 non-English catalog
-entries and English identity are scoped checks, not certification of every
-existing key in all 39 Settings locales. Profile metrics, community, saved-item
-and policy groups are untouched. Dynamic backend notice/validation/error
-feedback, request metadata, helper/provider labels, browser/map-engine copy,
-linguistic review and responsive/RTL browser verification remain pending. Both
-global translation and audit checklist items remain OPEN; no plan status changes.
+was **VERIFIED with all three checks passing**. Its test-only raw-field assertion
+now includes `group_request_choice`; a direct member-data assertion and typed
+component construction confirmed the request-title/name/language fields remain
+raw. No application or translation-catalog changes were needed for that repair.
+The reported catalog-gap candidate inventory moved from 85 to 55; these are
+observations, not expected values or global assertions. The signed-out root-map
+screenshot rendered successfully; this does not represent a signed-in metrics
+browser review. These exact 38 non-English catalog entries and English identity
+are scoped checks, not certification of every existing key in all 39 Settings
+locales. Profile metrics, community, saved-item and policy groups are untouched.
+Dynamic backend notice/validation/error feedback, request metadata,
+helper/provider labels, browser/map-engine copy, linguistic review and
+responsive/RTL browser verification remain pending. Both global translation and
+audit checklist items remain OPEN; no plan status changes.
+
+## Profile metrics presentation-copy continuation
+
+`app/interface_catalog_profile_metrics.py` adds exactly 47 authored sources for
+all 38 non-English Settings locales (1,786 literal entries), plus eight
+Russian/Urdu status labels. The 47 sources were absent in all 38 locale catalogs;
+the 19 display-helper phrases were not pre-existing translations. Registration
+uses `setdefault`, including the Russian/Urdu additional Settings catalogs, and
+preserves every existing base-language status translation. English remains
+source identity. Six named-slot templates retain the exact `{radius}`, `{count}`
+and `{sample}` placeholders; `km` remains the standard SI unit. The two
+capitalization variants of the metrics heading intentionally share their
+appropriate native wording.
+
+Only `app/components/profile_metrics.py` presentation lookups are changed:
+static headings, help text, empty states, scopes, range accessibility labels,
+category labels, request status, fixed privacy/error notices, and demographic
+summary templates now resolve reactively from the selected interface language.
+Category names are localized as controlled catalog data; member-written request
+titles, keyword rows and raw nationality values remain untouched. Numeric
+measurements, counts, chart-free rank bars, thresholds/ranges, category values,
+IDs, handlers, loading behavior, premium gating, database/state logic and all
+existing styling/layout remain unchanged. No backend/state, account, API,
+provider, schema, dependency, asset or navigation changes are included.
+
+`app.test_profile_metrics_translation.ProfileMetricsTranslationTests` supplies
+three focused catalog/compiled-Node/component checks. New test execution and the
+future catalog-gap candidate count against the 55-candidate observation are
+PENDING. These bounded checks do not claim human linguistic review or signed-in
+metrics browser verification. Dynamic/helper metadata, unrelated backend
+feedback, canonical country/category enumeration, other visible copy and
+responsive/RTL/browser review remain pending. The first translation and audit
+items remain OPEN; no plan status changes.
 
 ## Completed source groups
 

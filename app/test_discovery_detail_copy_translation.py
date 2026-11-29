@@ -389,7 +389,10 @@ process.stdout.write(JSON.stringify(output));
             self.assertIn(
                 required,
                 source_text
-                + ast.get_source_segment(source, functions["job_row"]),
+                + ast.get_source_segment(source, functions["job_row"])
+                + ast.get_source_segment(
+                    source, functions["group_request_choice"]
+                ),
             )
         estimates_source = ast.get_source_segment(
             source, functions["offer_estimates"]
