@@ -339,7 +339,7 @@ Nepali at **6,568 / 6,578 / 338** (36); and Tamil at **6,742 / 6,747 / 169**
 verified at **6,916 / 6,916 / 0** authored / effective / missing pairs; its four
 focused checks and the original unchanged strict all-38/all-182 release gate
 passed. All 38 non-English locales have complete policy catalog coverage.
-38 locales. Progress guards do not require other locales to remain incomplete;
+Progress guards do not require other locales to remain incomplete;
 reader chrome is excluded. `Credits` is a documented natural-language
 coincidence, not a paragraph fallback. Native effective Credits titles are
 preserved separately from authored titles. Policy catalog coverage is verified;

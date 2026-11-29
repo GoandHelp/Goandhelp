@@ -222,7 +222,7 @@ def search_filters() -> rx.Component:
         ),
         rx.el.div(
             rx.el.p(
-                "Search from one or multiple fields",
+                ui("Search from one or multiple fields"),
                 class_name="w-full text-center text-xs font-semibold text-[#404040]",
             ),
             rx.el.div(
@@ -235,7 +235,7 @@ def search_filters() -> rx.Component:
                 ),
                 rx.el.button(
                     rx.icon("refresh-cw", class_name="h-3.5 w-3.5"),
-                    "Search again",
+                    ui("Search again"),
                     type="button",
                     on_click=ContactsState.search_people,
                     class_name="w-fit flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-[#fff7e8] px-3 py-1.5 text-xs font-semibold text-[#e08b12] transition-colors hover:bg-[#fff7e8]",
@@ -271,7 +271,7 @@ def result_card(person: PersonResult) -> rx.Component:
                             class_name="w-fit rounded-full bg-[#fff7e8] px-2.5 py-0.5 text-[11px] font-bold text-[#e08b12]",
                         ),
                         rx.el.span(
-                            "no handle yet",
+                            ui("no handle yet"),
                             class_name="w-fit rounded-full border border-dashed border-[#d4d4d4] px-2.5 py-0.5 text-[11px] font-semibold text-[#404040]",
                         ),
                     ),
@@ -326,7 +326,7 @@ def result_card(person: PersonResult) -> rx.Component:
                 person["can_respond"],
                 rx.el.button(
                     rx.icon("check", class_name="h-3.5 w-3.5"),
-                    "Accept their request",
+                    ui("Accept their request"),
                     type="button",
                     disabled=ContactsState.is_responding,
                     on_click=lambda: ContactsState.accept_request(
@@ -340,7 +340,7 @@ def result_card(person: PersonResult) -> rx.Component:
                 person["is_contact"],
                 rx.el.span(
                     rx.icon("circle-check-big", class_name="h-3.5 w-3.5"),
-                    "Already contacts",
+                    ui("Already contacts"),
                     class_name="w-fit flex items-center gap-1.5 rounded-full bg-[#fba922] px-3.5 py-2 text-xs font-semibold text-black",
                 ),
                 rx.fragment(),
@@ -389,11 +389,13 @@ def search_results() -> rx.Component:
                         class_name="h-6 w-6 text-[#e08b12] mb-2",
                     ),
                     rx.el.p(
-                        "Nobody matches that yet",
+                        ui("Nobody matches that yet"),
                         class_name="text-sm font-bold text-[#000000]",
                     ),
                     rx.el.p(
-                        "Try a shorter name, just the @username, or search by country only.",
+                        ui(
+                            "Try a shorter name, just the @username, or search by country only."
+                        ),
                         class_name="mt-1 max-w-xl text-sm font-medium leading-relaxed text-[#404040]",
                     ),
                     class_name="flex flex-col items-center justify-center text-center w-full rounded-[2rem] border border-dashed border-[#d4d4d4] bg-[#ffffff] px-6 py-12",
@@ -402,12 +404,13 @@ def search_results() -> rx.Component:
             rx.el.div(
                 rx.icon("compass", class_name="h-6 w-6 text-[#e08b12] mb-2"),
                 rx.el.p(
-                    "Start with any single detail",
+                    ui("Start with any single detail"),
                     class_name="text-sm font-bold text-[#000000]",
                 ),
                 rx.el.p(
-                    "A first name, a handle, a country or a city — that's all you need "
-                    "to find someone on the board.",
+                    ui(
+                        "A first name, a handle, a country or a city — that's all you need to find someone on the board."
+                    ),
                     class_name="mt-1 max-w-xl text-sm font-medium leading-relaxed text-[#404040]",
                 ),
                 class_name="flex flex-col items-center justify-center text-center w-full rounded-[2rem] border border-dashed border-[#d4d4d4] bg-[#fff7e8]/40 px-6 py-12",

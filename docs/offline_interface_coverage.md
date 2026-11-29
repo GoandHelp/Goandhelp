@@ -11,18 +11,53 @@ helper entries (seven keys × two locales). Existing helper translations in the
 `setdefault` registration and English remains the source identity. The literal
 `{date}` slot and 255-character hint are preserved.
 
-`app.test_saved_items_translation.SavedItemsTranslationTests` supplies four
-focused checks; **execution is PENDING**. The supplied missing-catalog candidate
-baseline is **163**; **143 is the expected count** after the 20 saved-item
-occurrences are resolved, not a verified after-count or global test assertion.
-Backend feedback, `_notice`, dynamic chips and other groups represented in the
-163-candidate baseline remain pending outside this bounded batch. Neither the
-first translation item nor the wider audit item is complete.
+`app.test_saved_items_translation.SavedItemsTranslationTests` has **VERIFIED
+four checks passing** in the supplied standalone run. The observed missing-catalog
+candidate count fell from **163 to 143**, with zero saved-item catalog gaps;
+143 is a recorded after-count, not an expected count or global test assertion.
+One standalone JavaScript fixture repair supplied `const isTrue = Boolean`
+before evaluation; it changed no app/native code or translation values.
+Completed saved-item and locale/policy tests are not repeated in this batch.
+Backend feedback, `_notice`, dynamic chips and other groups remain pending
+outside this bounded batch. The first translation and wider audit items remain
+**OPEN**.
 
 Saved-item component code, raw member notes/titles/locations/summaries/dates,
 callbacks, limits, loading/busy and accessibility behavior are unchanged. No
 account, database, API, provider, navigation, assets or design changes are made.
 Independent linguistic and responsive/RTL browser review remain pending.
+
+## Community search copy checkpoint
+
+`app/interface_catalog_community_search_copy.py` supplies exactly nine static
+whole-phrase keys × 38 non-English Settings locales: **342 literal entries**.
+The search guidance/actions, two empty-state headings and paragraphs, contact
+acceptance/status labels and absent-handle label use the existing reactive `ui`
+lookup. Registration is additive with `setdefault`, including Russian/Urdu in
+their existing additional Settings catalogs; English remains source identity.
+The technical `@username` example is preserved exactly in every corresponding
+hint. No other phrases, backend feedback or dynamic metadata are added.
+
+`app.test_community_search_copy_translation.CommunitySearchCopyTranslationTests`
+supplies **four focused checks, execution PENDING**: literal shape/locale/slot/
+native-script/token integrity, runtime catalogs and English identity, Node
+execution of the real compiled reactive lookup across all 38 locales plus English
+with the Boolean fixture helper, and component AST/render/callback/raw-content
+contracts plus a bounded audit requiring zero findings for these nine sources.
+The verified saved-item after-count **143** is this batch's baseline;
+**134 is EXPECTED** after resolving nine Community search candidates, not an
+observed after-count or a required global test count.
+
+Member names, handles, headlines, cities, nationalities and status labels remain
+raw. Maya/maya.lisbon/Porto/Portugal examples, search/request callbacks, arguments,
+busy/role guards, validation, safety/report/block controls and photos are
+unchanged. Existing Inter, white/warm-white, charcoal, apricot-orange controls,
+responsive grids/cards and opaque Community tabs are retained. No account, DB,
+API, assets, dependency, navigation or layout changes are made. Independent human
+linguistic and responsive/RTL browser review remain pending; this is not blanket
+UI or native-language certification. Other groups, backend feedback and dynamic
+metadata remain pending; the larger first translation and audit items stay
+**OPEN** and no plan status is changed.
 
 ## Completed source groups
 

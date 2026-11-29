@@ -323,6 +323,7 @@ class SavedItemsTranslationTests(unittest.TestCase):
             fixtures.append({"locale": locale, "catalog": native})
         script = """
 const fs = require('fs');
+const isTrue = Boolean;
 const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
 const dateFixture = payload.date;
 const results = payload.fixtures.map(fixture => {
