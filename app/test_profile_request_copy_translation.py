@@ -11,6 +11,7 @@ import reflex as rx
 from app.components.profile_calendar_feedback import (
     localized_profile_calendar_message,
 )
+from app.components.feedback import field_label
 from app.components import profile_tabs, reviews_section, top_search
 from app.interface_catalog_profile_request_copy import (
     PROFILE_REQUEST_COPY_CATALOGS,
@@ -281,12 +282,46 @@ process.stdout.write(JSON.stringify(output));
             "rx.download(data=build_ics(events), filename=CALENDAR_FILENAME)",
             profile_method,
         )
+        helper_tree = ast.parse(Path("app/components/feedback.py").read_text())
+        field_label_node = next(
+            node
+            for node in ast.walk(helper_tree)
+            if isinstance(node, ast.FunctionDef) and node.name == "field_label"
+        )
+        reactive_label_arguments = {
+            node.args[0].id
+            for node in ast.walk(field_label_node)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "ui"
+            and node.args
+            and isinstance(node.args[0], ast.Name)
+        }
+        self.assertIn("label", reactive_label_arguments)
+        self.assertIn("hint", reactive_label_arguments)
+
+        response_message_call_lines = {
+            node.lineno
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "field_label"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value == "Response message"
+        }
         findings = analyze_source(source)
         catalogued_gaps = [
             item
             for item in findings
             if item["source"] in PROFILE_REQUEST_COPY_KEYS
             and item["kind"] in {"raw copy", "catalog gap"}
+            and not (
+                item["kind"] == "raw copy"
+                and item["source"] == "Response message"
+                and item["line"] in response_message_call_lines
+                and not item["missing"]
+            )
         ]
         self.assertEqual(catalogued_gaps, [])
 

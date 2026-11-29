@@ -80,12 +80,49 @@ content and state values, calendar queries/export behavior, actions and existing
 responsive styling remain untouched.
 
 `app.test_profile_request_copy_translation.ProfileRequestCopyTranslationTests`
-supplies three focused catalog/runtime/compiled-component checks, PENDING
-director execution. The 132-candidate inventory is the recorded baseline for
-this continuation; its after-count is PENDING and is not asserted. This bounded
-copy group is not a whole-profile or backend-feedback translation claim.
-Other dynamic status/category/feedback/group metadata remains pending. Both first
-translation and wider audit checklist items remain OPEN; no plan status changes.
+supplies three focused catalog/runtime/compiled-component checks, VERIFIED with
+all three passing. The reported catalog-gap candidate inventory moved from 132
+to 108; these staged static-inventory counts are observations, not exhaustive
+app review or global test assertions. A test-only exact canonical `field_label`
+call-site exclusion recognizes the proven reactive `ui(label)` / `ui(hint)`
+helper and keeps the real gap guards intact; no app/native code changed in that
+repair. This bounded copy group is not a whole-profile or backend-feedback
+translation claim. Other dynamic status/category/feedback/group metadata remains
+pending. Both first translation and wider audit checklist items remain OPEN; no
+plan status changes.
+
+## Membership notice and map-control static-copy continuation
+
+`app/interface_catalog_membership_map_copy.py` adds exactly 16 static whole-
+phrase sources for all 38 non-English Settings locales (608 authored literal
+entries). Russian and Urdu are registered additively in their existing Settings
+catalogs; all locales use `setdefault`, and English remains source identity.
+Translations preserve the Go and Help and Stripe names, the literal 10/1 annual
+and 2/1 monthly request limits, the distinct one-year/one-month visibility
+periods, and the meaning of open requests. “Upgrade” is rendered as a membership
+tier change, while the Go/Get action text conveys offering or seeking help without
+changing canonical mode values. Exact source/locale/key shape, unique nonempty
+phrases, name preservation, number constraints and placeholders are guarded.
+
+Only the seven existing static map wrappers now use reactive `ui` captions: the
+brand lockup, map-tools label, grouped-poster close button and dialog label, and
+tour mode group. Existing membership copy was already reactive; this group fills
+its 11 fixed catalog bindings without changing `paywall.py`. Dynamic notice
+content, counts, state feedback, membership actions, tier/renewal/limit data and
+all member-authored content remain outside this batch. Map behavior, handlers,
+provider, privacy, mode values, classes, icons, geometry and responsive design
+are unchanged.
+
+`app.test_membership_map_copy_translation.MembershipMapCopyTranslationTests`
+supplies three focused catalog/runtime/component checks, PENDING. The observed
+108-candidate inventory is this continuation's baseline; its future after-count
+is PENDING and is neither asserted nor a global coverage measure. The earlier
+base-36 audit does not establish Russian/Urdu completeness; the new group checks
+all 38 non-English Settings locales. This is not exhaustive app/native-copy
+review or independent linguistic/legal certification. Broader UI, dynamic
+metadata/state feedback/helpers, embedded controls and browser/RTL review remain
+pending. Both first translation and wider audit checklist items remain OPEN; no
+plan status changes.
 
 ## Completed source groups
 

@@ -43,8 +43,8 @@ def member_brand_lockup() -> rx.Component:
     return rx.el.button(
         brand_mark(),
         type="button",
-        title="Go and Help — back to the map",
-        aria_label="Go and Help — back to the map",
+        title=ui("Go and Help — back to the map"),
+        aria_label=ui("Go and Help — back to the map"),
         on_click=ProfileState.return_to_map,
         class_name=rx.cond(
             WorldSearchState.expanded,
@@ -91,7 +91,7 @@ def member_control_stack() -> rx.Component:
             on_click=NotificationState.toggle_map_settings,
             class_name=UTILITY_BUTTON,
         ),
-        aria_label="Map tools",
+        aria_label=ui("Map tools"),
         class_name="pointer-events-none fixed top-3 right-3 sm:right-[22px] z-40 flex flex-row items-center gap-1",
     )
 
@@ -198,8 +198,8 @@ def member_group_sheet() -> rx.Component:
                 rx.el.button(
                     rx.icon("x", class_name="h-4 w-4"),
                     type="button",
-                    title="Close this poster's requests",
-                    aria_label="Close this poster's requests",
+                    title=ui("Close this poster's requests"),
+                    aria_label=ui("Close this poster's requests"),
                     on_click=DiscoveryState.close_poster_group,
                     class_name="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#e08b12] text-white transition-colors hover:bg-[#b86e08]",
                 ),
@@ -210,7 +210,7 @@ def member_group_sheet() -> rx.Component:
                 class_name="mt-3 flex w-full flex-col gap-2",
             ),
             role="dialog",
-            aria_label="Help requests from one poster",
+            aria_label=ui("Help requests from one poster"),
             class_name="gah-screen-scroll pointer-events-auto absolute bottom-[calc(9rem+env(safe-area-inset-bottom))] left-3 right-3 z-40 mx-auto max-h-[50vh] max-w-md overflow-y-auto rounded-[1.6rem] border border-[#f7d9a0] bg-white/97 p-4 backdrop-blur-sm",
         ),
         rx.fragment(),
@@ -306,7 +306,7 @@ def tour_map_controls() -> rx.Component:
                         "Get", "get", "Get — find people offering help"
                     ),
                     role="group",
-                    aria_label="Go give, or Get help",
+                    aria_label=ui("Go give, or Get help"),
                     custom_attrs={"data-tour-target": "mode"},
                     class_name="gah-segment-group fixed left-4 top-24 z-40 flex w-fit items-center rounded-full border border-[#e08b12] bg-white p-1",
                 ),
