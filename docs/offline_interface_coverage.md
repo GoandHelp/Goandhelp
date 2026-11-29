@@ -39,14 +39,15 @@ The technical `@username` example is preserved exactly in every corresponding
 hint. No other phrases, backend feedback or dynamic metadata are added.
 
 `app.test_community_search_copy_translation.CommunitySearchCopyTranslationTests`
-supplies **four focused checks, execution PENDING**: literal shape/locale/slot/
+supplies **four focused checks, VERIFIED passing**: literal shape/locale/slot/
 native-script/token integrity, runtime catalogs and English identity, Node
 execution of the real compiled reactive lookup across all 38 locales plus English
 with the Boolean fixture helper, and component AST/render/callback/raw-content
 contracts plus a bounded audit requiring zero findings for these nine sources.
-The verified saved-item after-count **143** is this batch's baseline;
-**134 is EXPECTED** after resolving nine Community search candidates, not an
-observed after-count or a required global test count.
+The observed missing-catalog candidate count fell from **143 to 132**. These are
+recorded before/after counts, not expected values, causes, or global assertions.
+One typed `ObjectVar` fixture-only repair enabled the component render assertion;
+it changed no app/native code or translation values.
 
 Member names, handles, headlines, cities, nationalities and status labels remain
 raw. Maya/maya.lisbon/Porto/Portugal examples, search/request callbacks, arguments,
@@ -58,6 +59,33 @@ linguistic and responsive/RTL browser review remain pending; this is not blanket
 UI or native-language certification. Other groups, backend feedback and dynamic
 metadata remain pending; the larger first translation and audit items stay
 **OPEN** and no plan status is changed.
+
+## Profile request, calendar, verification and shared utility copy checkpoint
+
+`app/interface_catalog_profile_request_copy.py` supplies 34 authored whole-phrase
+and named-slot sources for all 38 non-English Settings locales (1,292 literal
+entries), plus eight Russian/Urdu-only helper fields. Registration is additive
+with `setdefault`, preserving the existing 36-language values and filling only
+Russian/Urdu helper gaps. English remains the source identity. The catalog
+retains the `{count}`, `{date}`, `{rating}` and `{filename}` slots, the exact
+trailing verification-label separator, Go and Help branding, and `.ics`/`ICS`
+format markers; no member-authored text is used as a lookup.
+
+The requested display-only profile calendar/request/verification labels, review
+refresh control and world-search loading/listbox captions are wired reactively.
+Calendar feedback localization recognizes only its three fixed backend messages
+and the exact anchored appointment-count notice with the existing filename;
+unknown messages pass through unchanged. Profile job/application/review/search
+content and state values, calendar queries/export behavior, actions and existing
+responsive styling remain untouched.
+
+`app.test_profile_request_copy_translation.ProfileRequestCopyTranslationTests`
+supplies three focused catalog/runtime/compiled-component checks, PENDING
+director execution. The 132-candidate inventory is the recorded baseline for
+this continuation; its after-count is PENDING and is not asserted. This bounded
+copy group is not a whole-profile or backend-feedback translation claim.
+Other dynamic status/category/feedback/group metadata remains pending. Both first
+translation and wider audit checklist items remain OPEN; no plan status changes.
 
 ## Completed source groups
 

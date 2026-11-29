@@ -237,8 +237,8 @@ def received_reviews_section() -> rx.Component:
             rx.el.button(
                 rx.icon("refresh-cw", class_name="h-3.5 w-3.5"),
                 type="button",
-                title="Reload pending and received reviews",
-                aria_label="Reload pending and received reviews",
+                title=ui("Reload pending and received reviews"),
+                aria_label=ui("Reload pending and received reviews"),
                 on_click=[
                     MessagingState.load_threads,
                     ProfileState.load_profile,

@@ -1,4 +1,5 @@
 import reflex as rx
+from reflex.vars.object import ObjectVar
 
 import ast
 import inspect
@@ -249,7 +250,7 @@ process.stdout.write(JSON.stringify(output));
         self.assertEqual(
             [f for f in analyze_source(source) if f["source"] in KEYS], []
         )
-        person = rx.Var(_js_expr="personFixture", _var_type=PersonResult)
+        person = ObjectVar(_js_expr="personFixture", _var_type=PersonResult)
         for component in (
             community_panel.search_filters(),
             community_panel.search_results(),

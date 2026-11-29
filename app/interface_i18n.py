@@ -17,6 +17,12 @@ from app.interface_catalog_community_search_copy import (
     COMMUNITY_SEARCH_COPY_CATALOGS,
     COMMUNITY_SEARCH_COPY_KEYS,
 )
+from app.interface_catalog_profile_request_copy import (
+    PROFILE_REQUEST_COPY_CATALOGS,
+    PROFILE_REQUEST_COPY_EXTRA_CATALOGS,
+    PROFILE_REQUEST_COPY_EXTRA_KEYS,
+    PROFILE_REQUEST_COPY_KEYS,
+)
 from app.policy_catalog import POLICY_CATALOGS, POLICY_TRANSLATED_KEYS
 
 from app.interface_catalog_forum import FORUM_LABEL_CATALOGS, FORUM_LABEL_KEYS
@@ -807,6 +813,19 @@ for _language, _entries in COMMUNITY_SEARCH_COPY_CATALOGS.items():
     for _key, _value in _entries.items():
         _target_catalog.setdefault(_key, _value)
 
+for _language, _entries in PROFILE_REQUEST_COPY_CATALOGS.items():
+    _target_catalog = (
+        ADDITIONAL_SETTINGS_CATALOGS[_language]
+        if _language in ADDITIONAL_SETTINGS_CATALOGS
+        else CATALOGS[_language]
+    )
+    for _key, _value in _entries.items():
+        _target_catalog.setdefault(_key, _value)
+
+for _language, _entries in PROFILE_REQUEST_COPY_EXTRA_CATALOGS.items():
+    for _key, _value in _entries.items():
+        ADDITIONAL_SETTINGS_CATALOGS[_language].setdefault(_key, _value)
+
 COMPLETE_KEYS: tuple[str, ...] = tuple(
     dict.fromkeys(
         [
@@ -885,6 +904,8 @@ COMPLETE_KEYS: tuple[str, ...] = tuple(
             *SAVED_ITEMS_KEYS,
             *SAVED_ITEMS_EXTRA_KEYS,
             *COMMUNITY_SEARCH_COPY_KEYS,
+            *PROFILE_REQUEST_COPY_KEYS,
+            *PROFILE_REQUEST_COPY_EXTRA_KEYS,
             "clear",
             "optional",
         ]

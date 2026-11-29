@@ -116,7 +116,7 @@ def results_panel() -> rx.Component:
                 rx.el.div(
                     rx.spinner(class_name="h-3.5 w-3.5"),
                     rx.el.span(
-                        "Searching the world…",
+                        ui("Searching the world…"),
                         class_name="text-[12px] font-semibold text-[#35406f]",
                     ),
                     class_name="flex items-center gap-2 px-2 py-2",
@@ -132,7 +132,7 @@ def results_panel() -> rx.Component:
                 rx.fragment(),
             ),
             role="listbox",
-            aria_label="World search results",
+            aria_label=ui("World search results"),
             aria_live="polite",
             class_name="pointer-events-auto mt-2 max-h-[60vh] w-full overflow-y-auto rounded-2xl border border-[#c3d9ff] bg-white p-2",
         ),
