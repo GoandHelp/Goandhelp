@@ -245,20 +245,43 @@ registration gap. The profile-metrics `my` catalog is untouched.
 
 `app.test_find_people_copy_translation.FindPeopleCopyTranslationTests` supplies
 three focused catalog, actual-compiled-lookup/template/status, and semantic
-component-contract/render checks. Execution of these repaired three tests is
-**PENDING**; do not treat earlier failures or the supporting pretests as a suite
-result. The observed catalog-gap candidate baseline after the previous
-55-candidate observation is 44; the post-change inventory is **PENDING**. Raw-
-phrase audit outputs can include phrases that already have registered catalog
-entries, and the previously reported catalog-gap count filtered out sources with
-no missing locales; those counts are therefore not a complete binding audit.
-`field_label` arguments are already localized inside that helper and must not be
-misclassified as unbound UI. Numeric `1000 km+` and monogram `N` remain
-non-linguistic candidates and are not changed here. Backend feedback, dynamic
+component-contract/render checks. **VERIFIED: all three passed (3 tests, 0
+failures, 0 errors)** after the Burmese catalog and test-harness repair. The five
+exact shared native-identity translations are explicitly present in their
+catalogs: German `Name`, Dutch singular `contact`, French singular and plural
+`contact` labels, and Romanian singular `contact`. These are proven catalog
+entries for those source/locale pairs, not English-fallback exemptions. The
+post-change CLI inventory found 124 total static candidates and only two
+candidates with missing locale entries: numeric `1000 km+` and monogram `N`;
+the earlier 44-gap observation therefore became 2, not a claim of whole-UI
+coverage. Raw-phrase audit output can include sources already registered, and
+`field_label` arguments are already localized inside that helper. The signed-out
+root-map screenshot passed after the traveller-copy repair; it is not evidence
+from a signed-in or private browser session. Backend feedback, dynamic
 metadata/date formatting, country enums, shared/default accessibility copy,
 independent native-language review, and browser/RTL/responsive verification
 remain pending. Both global translation and wider audit items remain OPEN; no
 plan status changes.
+
+## Interpolated-caption translation continuation
+
+`app/interface_catalog_caption_templates.py` adds exactly three complete
+interpolated captions for all 38 non-English Settings locales (114 explicit
+literal translations). The note, score and helped-count values remain untouched
+substitutions; the score keeps its `/100` denominator and the count describes
+times helped. English remains source identity, and base-language plus
+Russian/Urdu Settings catalogs are extended additively with `setdefault`.
+Only the existing Admin safety-note and pending-application score/helped
+captions are wired to these templates; their guards, values, icons, styles,
+callbacks and member/admin-authored note text remain unchanged.
+
+`app.test_caption_templates_translation.CaptionTemplatesTranslationTests`
+contains exactly three focused catalog/script/slot, real-catalog compiled Node,
+and component AST/render checks. **PENDING** director execution; do not infer a
+pass from the test definitions. Backend feedback, dynamic metadata/date
+formatting, country enums, shared/default accessibility text, native-language
+review, and browser/RTL/responsive checks remain pending. Both global
+translation and audit items remain OPEN; no plan status changes.
 
 ## Completed source groups
 

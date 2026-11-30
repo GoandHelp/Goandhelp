@@ -1097,12 +1097,18 @@ def pending_application_card(app: dict[str, str]) -> rx.Component:
                     ),
                     rx.el.span(
                         rx.icon("hand-helping", class_name="h-3 w-3"),
-                        f"{app['helper_score']}/100 give score",
+                        ui_template(
+                            "{score}/100 give score",
+                            "score",
+                            app["helper_score"],
+                        ),
                         class_name="w-fit flex items-center gap-1.5 rounded-full bg-[#fff7e8] px-2.5 py-0.5 text-[11px] font-semibold text-[#e08b12]",
                     ),
                     rx.el.span(
                         rx.icon("gift", class_name="h-3 w-3"),
-                        f"{app['helper_helped']} helped",
+                        ui_template(
+                            "{count} helped", "count", app["helper_helped"]
+                        ),
                         class_name="w-fit flex items-center gap-1.5 rounded-full bg-[#fff7e8] px-2.5 py-0.5 text-[11px] font-semibold text-[#b86e08]",
                     ),
                     class_name="mt-1.5 flex flex-wrap items-center gap-1.5",

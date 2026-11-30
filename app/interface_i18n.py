@@ -45,6 +45,10 @@ from app.interface_catalog_find_people_copy import (
     FIND_PEOPLE_COPY_EXTRA_KEYS,
     FIND_PEOPLE_COPY_KEYS,
 )
+from app.interface_catalog_caption_templates import (
+    CAPTION_TEMPLATE_CATALOGS,
+    CAPTION_TEMPLATE_KEYS,
+)
 from app.policy_catalog import POLICY_CATALOGS, POLICY_TRANSLATED_KEYS
 
 from app.interface_catalog_forum import FORUM_LABEL_CATALOGS, FORUM_LABEL_KEYS
@@ -896,6 +900,15 @@ for _language, _entries in FIND_PEOPLE_COPY_EXTRA_CATALOGS.items():
     for _key, _value in _entries.items():
         ADDITIONAL_SETTINGS_CATALOGS[_language].setdefault(_key, _value)
 
+for _language, _entries in CAPTION_TEMPLATE_CATALOGS.items():
+    _target_catalog = (
+        ADDITIONAL_SETTINGS_CATALOGS[_language]
+        if _language in ADDITIONAL_SETTINGS_CATALOGS
+        else CATALOGS[_language]
+    )
+    for _key, _value in _entries.items():
+        _target_catalog.setdefault(_key, _value)
+
 COMPLETE_KEYS: tuple[str, ...] = tuple(
     dict.fromkeys(
         [
@@ -983,6 +996,7 @@ COMPLETE_KEYS: tuple[str, ...] = tuple(
             *PROFILE_METRICS_EXTRA_KEYS,
             *FIND_PEOPLE_COPY_KEYS,
             *FIND_PEOPLE_COPY_EXTRA_KEYS,
+            *CAPTION_TEMPLATE_KEYS,
             "clear",
             "optional",
         ]

@@ -567,7 +567,9 @@ def safety_row(row: dict[str, str]) -> rx.Component:
             rx.cond(
                 row["admin_note"],
                 rx.el.p(
-                    f"Admin note: {row['admin_note']}",
+                    ui_template(
+                        "Admin note: {note}", "note", row["admin_note"]
+                    ),
                     class_name="mt-1.5 text-[11px] font-semibold text-[#e08b12] max-w-[24rem] whitespace-normal",
                 ),
                 rx.fragment(),
