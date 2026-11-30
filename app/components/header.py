@@ -1,7 +1,7 @@
 import reflex as rx
 from app.avatars import member_avatar
 
-from app.interface_i18n import ui
+from app.interface_i18n import ui, ui_template
 from app.components.feedback import verified_badge
 from app.states.auth_state import AuthState
 from app.states.profile_state import ProfileState
@@ -50,15 +50,15 @@ def signed_in_nav_menu() -> rx.Component:
             rx.el.button(
                 rx.icon("menu", class_name="h-4 w-4 stroke-[#111827]"),
                 type="button",
-                title="Open section menu",
-                aria_label="Open section menu",
+                title=ui("Open section menu"),
+                aria_label=ui("Open section menu"),
                 class_name="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#d4d4d4] bg-[#fff7e8] text-[#111827] transition-colors hover:bg-[#fff7e8]",
             )
         ),
         rx.menu.content(
             rx.el.div(
                 rx.el.p(
-                    "Go and Help sections",
+                    ui("Go and Help sections"),
                     class_name="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4b5563]",
                 ),
                 rx.foreach(SIGNED_IN_NAV, signed_in_nav_item),
@@ -152,7 +152,7 @@ def brand_mark(class_name: str = BRAND_MARK_CLASS) -> rx.Component:
     """The real circular company logo, shared by every member header."""
     return rx.image(
         src=BRAND_LOGO_SRC,
-        alt=BRAND_LOGO_ALT,
+        alt=ui(BRAND_LOGO_ALT),
         class_name=class_name,
     )
 
@@ -167,12 +167,20 @@ def account_badge() -> rx.Component:
             rx.el.div(
                 rx.el.span(
                     rx.icon("hand-helping", class_name="h-3 w-3"),
-                    f"given {ProfileState.stats['tasks_helped']}",
+                    ui_template(
+                        "given {count}",
+                        "count",
+                        ProfileState.stats["tasks_helped"].to_string(),
+                    ),
                     class_name="w-fit flex items-center gap-1 rounded-full bg-[#fff7e8] px-2 py-0.5 text-[11px] font-semibold text-[#e08b12] whitespace-nowrap",
                 ),
                 rx.el.span(
                     rx.icon("gift", class_name="h-3 w-3"),
-                    f"received {ProfileState.stats['tasks_received']}",
+                    ui_template(
+                        "received {count}",
+                        "count",
+                        ProfileState.stats["tasks_received"].to_string(),
+                    ),
                     class_name="w-fit flex items-center gap-1 rounded-full bg-[#fff7e8] px-2 py-0.5 text-[11px] font-semibold text-[#4b5563] whitespace-nowrap",
                 ),
                 class_name="flex flex-wrap items-center justify-end gap-1.5 mt-0.5",
@@ -186,15 +194,15 @@ def account_badge() -> rx.Component:
                         ProfileState.avatar_path,
                         f"member-{AuthState.subscriber_id}",
                     ),
-                    alt="Your profile photo",
+                    alt=ui("Your profile photo"),
                     class_name="size-10 rounded-full bg-[#fff7e8] shrink-0",
                 ),
                 verified_badge(AuthState.is_verified),
                 class_name="relative w-fit shrink-0",
             ),
             type="button",
-            title="Open profile details",
-            aria_label="Open profile details",
+            title=ui("Open profile details"),
+            aria_label=ui("Open profile details"),
             on_click=lambda: ProfileState.set_active_tab("details"),
             class_name="flex size-10 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 focus:outline-hidden focus:ring-2 focus:ring-[#e08b12]",
         ),
@@ -245,8 +253,8 @@ def minimal_header() -> rx.Component:
                     class_name="min-w-0",
                 ),
                 type="button",
-                title="Go and Help — back to the map",
-                aria_label="Go and Help — back to the map",
+                title=ui("Go and Help — back to the map"),
+                aria_label=ui("Go and Help — back to the map"),
                 on_click=ProfileState.return_to_map,
                 class_name="gah-brand-home flex min-w-0 flex-1 items-center gap-3 rounded-none border-0 bg-transparent shadow-none transition-opacity hover:opacity-90 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e08b12]",
             ),
@@ -295,8 +303,8 @@ def header(member_context: bool = False) -> rx.Component:
                     class_name="min-w-0",
                 ),
                 type="button",
-                title="Go and Help — back to the map",
-                aria_label="Go and Help — back to the map",
+                title=ui("Go and Help — back to the map"),
+                aria_label=ui("Go and Help — back to the map"),
                 on_click=ProfileState.return_to_map,
                 class_name="gah-brand-home flex items-center gap-3 rounded-none border-0 bg-transparent shadow-none transition-opacity hover:opacity-90 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e08b12]",
             ),
@@ -307,8 +315,8 @@ def header(member_context: bool = False) -> rx.Component:
                     rx.el.button(
                         rx.icon("mail", class_name="h-4 w-4 stroke-[#111827]"),
                         type="button",
-                        title="Open messages",
-                        aria_label="Open messages",
+                        title=ui("Open messages"),
+                        aria_label=ui("Open messages"),
                         on_click=lambda: ProfileState.set_active_tab(
                             "messages"
                         ),
@@ -321,7 +329,7 @@ def header(member_context: bool = False) -> rx.Component:
                 rx.el.div(
                     rx.el.span(
                         rx.icon("map", class_name="h-3.5 w-3.5"),
-                        "Sign up & start helping",
+                        ui("Sign up & start helping"),
                         class_name="w-fit flex items-center gap-2 rounded-full bg-[#fff7e8] px-3 py-1.5 text-xs font-semibold text-[#e08b12]",
                     ),
                     class_name="flex items-center gap-2",

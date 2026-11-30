@@ -64,7 +64,7 @@ def notification_row(item: NotificationItem) -> rx.Component:
         rx.el.button(
             rx.icon("trash-2", class_name="size-4"),
             type="button",
-            aria_label="Delete notification",
+            aria_label=ui("Delete notification"),
             on_click=NotificationState.delete_notification(item["id"]),
             disabled=NotificationState.action_id == item["id"],
             class_name="gah-conversation-toggle flex size-9 shrink-0 items-center justify-center rounded-full bg-transparent text-[#b86e08] hover:bg-[#fff7e8] focus-visible:ring-2 focus-visible:ring-[#fba922]",
@@ -109,7 +109,7 @@ def field_notification_row() -> rx.Component:
         rx.el.button(
             rx.icon("trash-2", class_name="size-4"),
             type="button",
-            aria_label="Delete grouped requests in my field notification",
+            aria_label=ui("Delete grouped requests in my field notification"),
             on_click=NotificationState.delete_field_group,
             disabled=NotificationState.action_id != 0,
             class_name="gah-conversation-toggle flex size-9 shrink-0 items-center justify-center rounded-full bg-transparent text-[#b86e08] hover:bg-white focus-visible:ring-2 focus-visible:ring-[#fba922]",

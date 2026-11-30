@@ -112,7 +112,10 @@ class ProfileMetricsTranslationTests(unittest.TestCase):
             self.assertEqual(translate("en", source), source)
         for source in PROFILE_METRICS_EXTRA_KEYS:
             for locale in locales - {"ru", "ur"}:
-                self.assertNotEqual(translate(locale, source), source)
+                self.assertIn(source, catalog(locale))
+                self.assertEqual(
+                    translate(locale, source), catalog(locale)[source]
+                )
 
     def test_compiled_lookup_and_templates_follow_language_and_preserve_values(
         self,
@@ -221,6 +224,7 @@ class ProfileMetricsTranslationTests(unittest.TestCase):
         script = """
 const p = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const isTrue = Boolean;
+const pyAnd = (a, b) => (isTrue(a) ? b() : a);
 let interfaceTextFixture = {};
 let sourceFixture = '';
 const radiusFixture = '0';
@@ -312,7 +316,12 @@ process.stdout.write(JSON.stringify(output));
                 expected_demographics = []
                 for source in demographic_sources:
                     translated = translate(locale, source)
-                    substitutions = {"count": "3", "sample": "5"}
+                    substitutions = {
+                        "count": "4"
+                        if source.startswith("Most common of")
+                        else "3",
+                        "sample": "5",
+                    }
                     expected_demographics.append(
                         "".join(
                             literal + substitutions.get(slot, "")
@@ -394,9 +403,6 @@ process.stdout.write(JSON.stringify(output));
             "ProfileMetricsState.helpee_nationality_sample",
             "ProfileMetricsState.helper_nationality_count",
             "ProfileMetricsState.helpee_nationality_count",
-            'id="metrics-competitor-radius"',
-            'id="metrics-search-radius"',
-            'id="metrics-request-radius"',
             'id="metrics-category"',
             'aria_controls="gah-my-metrics"',
             "on_mount=ProfileMetricsState.load_metrics",
@@ -410,6 +416,61 @@ process.stdout.write(JSON.stringify(output));
         self.assertIn('ui(row["status_label"])', component_sources)
         self.assertIn('row["title"]', component_sources)
         self.assertNotIn('ui(row["title"])', component_sources)
+        radius_calls = [
+            node
+            for name in (
+                "views_block",
+                "searched_categories_block",
+                "request_categories_block",
+            )
+            for node in ast.walk(functions[name])
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "radius_slider"
+        ]
+        self.assertEqual(
+            {
+                call.args[0].value
+                for call in radius_calls
+                if call.args and isinstance(call.args[0], ast.Constant)
+            },
+            {
+                "metrics-competitor-radius",
+                "metrics-search-radius",
+                "metrics-request-radius",
+            },
+        )
+        radius_label = next(
+            node
+            for node in ast.walk(functions["radius_slider"])
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "label"
+        )
+        self.assertIsInstance(radius_label.args[0], ast.Call)
+        self.assertIsInstance(radius_label.args[0].func, ast.Name)
+        self.assertEqual(radius_label.args[0].func.id, "ui")
+        self.assertIsInstance(radius_label.args[0].args[0], ast.Name)
+        self.assertEqual(radius_label.args[0].args[0].id, "label")
+        helper_age_tile = next(
+            node
+            for node in ast.walk(functions["category_insights_block"])
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "stat_tile"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value == "hand-helping"
+        )
+        self.assertIsInstance(helper_age_tile.args[2], ast.Attribute)
+        self.assertEqual(helper_age_tile.args[2].attr, "helper_age_label")
+        self.assertIsInstance(helper_age_tile.args[2].value, ast.Name)
+        self.assertEqual(
+            helper_age_tile.args[2].value.id, "ProfileMetricsState"
+        )
+        self.assertIsInstance(helper_age_tile.args[3], ast.Call)
+        self.assertIsInstance(helper_age_tile.args[3].func, ast.Name)
+        self.assertEqual(helper_age_tile.args[3].func.id, "age_note")
         rank = ObjectVar(_js_expr="rankFixture", _var_type=RankRow)
         request = ObjectVar(_js_expr="requestFixture", _var_type=RequestViewRow)
         rendered = (

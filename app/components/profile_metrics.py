@@ -80,7 +80,7 @@ def radius_slider(
     return rx.el.div(
         rx.el.div(
             rx.el.label(
-                label,
+                ui(label),
                 html_for=control_id,
                 class_name="text-[11px] font-bold uppercase tracking-[0.1em] text-[#4b5563]",
             ),
@@ -408,7 +408,7 @@ def category_insights_block() -> rx.Component:
             stat_tile(
                 "hand-helping",
                 "Average helper age",
-                ProfileMetricsState.helper_age_note,
+                ProfileMetricsState.helper_age_label,
                 age_note(
                     ProfileMetricsState.helper_age_label,
                     ProfileMetricsState.helper_age_sample,
