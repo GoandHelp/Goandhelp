@@ -191,22 +191,21 @@ existing styling/layout remain unchanged. No backend/state, account, API,
 provider, schema, dependency, asset or navigation changes are included.
 
 `app.test_profile_metrics_translation.ProfileMetricsTranslationTests` supplies
-three focused catalog/compiled-Node/component checks; all three are now
-The reported catalog-gap candidate observation moved from
-55 to 44 after two targeted app repairs (the radius control's visible label now
-uses the existing interface lookup, and helper age again uses the numeric
-`helper_age_label` value). Test-harness repairs supplied the real JavaScript
+three focused catalog/compiled-Node/component checks. **VERIFIED: all three
+checks passed.** The reported catalog-gap candidate observation moved from 55 to
+44 after two targeted app repairs: the radius control's visible label now uses
+the existing interface lookup, and helper age again uses the numeric
+`helper_age_label` value. Test-harness repairs supplied the real JavaScript
 `pyAnd` helper, corrected the age-versus-nationality fixture to expect three age
 samples and four nationality records, used the rendered positional label
 arguments rather than assuming literal IDs, and accepted the pre-existing Dutch
-“Open” translation. The root map rendered after the repairs with no observed
+“Open” translation. The root map rendered after those repairs with no observed
 regression to the logo, default avatar, map or icons; this is not signed-in
-metrics browser verification.
-focused component/expression checks, not linguistic review or whole-screen
-certification. Dynamic/helper metadata, unrelated backend feedback, canonical
-country/category enumeration, other visible copy and responsive/RTL/browser
-review remain pending. The first translation and audit items remain OPEN; no
-plan status changes.
+metrics browser verification. These focused component/expression checks are not
+linguistic review or whole-screen certification. Dynamic/helper metadata,
+unrelated backend feedback, canonical country/category enumeration, other
+visible copy and responsive/RTL/browser review remain pending. The first
+translation and audit items remain OPEN; no plan status changes.
 
 ## Traveller-search and shared-header copy continuation
 
@@ -236,21 +235,30 @@ brand asset and shape, avatar behavior, notification sheet, opaque headers,
 traveller cards, responsive layout and all colors are unchanged. No state,
 backend, database, service, dependency or asset changes were made.
 
+The Burmese (`my`) main row's 50 entries were mistakenly authored in Malay;
+that one row is now Burmese in Myanmar Unicode. The eight named template slots
+are substitutions, not prose, and the native-script guard excludes only those
+slots and the exact `Go and Help` brand from its Latin-prose check. Component
+render fixtures use the actual `PersonResult` type, and compiled Node lookups
+receive the real registered catalogs rather than overlays that could conceal a
+registration gap. The profile-metrics `my` catalog is untouched.
+
 `app.test_find_people_copy_translation.FindPeopleCopyTranslationTests` supplies
 three focused catalog, actual-compiled-lookup/template/status, and semantic
-component-contract/render checks. Test execution is **PENDING**. The observed
-catalog-gap candidate baseline after the previous 55-candidate observation is
-44; the post-change inventory is **PENDING**. This candidate inventory includes
-raw UI text whose phrase may already have a catalog entry, so it is not a count
-of all untranslated visible copy or a count of genuine missing translations.
-The audit can miss raw-but-registered bindings unless they are explicitly wired;
-future audits must also distinguish raw literals from helper arguments already
-localized by `field_label`. Numeric `1000 km+` and monogram `N` remain
+component-contract/render checks. Execution of these repaired three tests is
+**PENDING**; do not treat earlier failures or the supporting pretests as a suite
+result. The observed catalog-gap candidate baseline after the previous
+55-candidate observation is 44; the post-change inventory is **PENDING**. Raw-
+phrase audit outputs can include phrases that already have registered catalog
+entries, and the previously reported catalog-gap count filtered out sources with
+no missing locales; those counts are therefore not a complete binding audit.
+`field_label` arguments are already localized inside that helper and must not be
+misclassified as unbound UI. Numeric `1000 km+` and monogram `N` remain
 non-linguistic candidates and are not changed here. Backend feedback, dynamic
 metadata/date formatting, country enums, shared/default accessibility copy,
-independent linguistic review, and browser/RTL/responsive verification remain
-pending. Both global translation and wider audit items remain OPEN; no plan
-status changes.
+independent native-language review, and browser/RTL/responsive verification
+remain pending. Both global translation and wider audit items remain OPEN; no
+plan status changes.
 
 ## Completed source groups
 

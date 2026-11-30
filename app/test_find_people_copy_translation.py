@@ -29,6 +29,7 @@ from app.interface_i18n import (
 )
 from app.models import SETTINGS_LANGUAGE_OPTIONS
 from app.states.auth_state import AuthState
+from app.states.contacts_state import PersonResult
 from app.states.notification_state import NotificationItem
 
 
@@ -179,9 +180,13 @@ class FindPeopleCopyTranslationTests(unittest.TestCase):
                         self.assertNotEqual(value.casefold(), source.casefold())
                     if locale in scripts:
                         self.assertRegex(value, scripts[locale])
-                        self.assertNotRegex(
-                            value.replace("Go and Help", ""), r"[A-Za-z]"
-                        )
+                        literal_prose = "".join(
+                            literal
+                            for literal, slot, format_spec, conversion in Formatter().parse(
+                                value
+                            )
+                        ).replace("Go and Help", "")
+                        self.assertNotRegex(literal_prose, r"[A-Za-z]")
         for locale, entries in FIND_PEOPLE_COPY_EXTRA_CATALOGS.items():
             self.assertEqual(tuple(entries), FIND_PEOPLE_COPY_EXTRA_KEYS)
             for source, value in entries.items():
@@ -228,12 +233,14 @@ class FindPeopleCopyTranslationTests(unittest.TestCase):
                 self.assertNotEqual(
                     translate(locale, source).casefold(), source.casefold()
                 )
+        return_to_map = "Go and Help — back to the map"
         self.assertTrue(
             all(
-                "Go and Help — back to the map" in catalog(locale)
-                for locale in (*FIND_PEOPLE_COPY_CATALOGS, "en")
+                return_to_map in catalog(locale)
+                for locale in FIND_PEOPLE_COPY_CATALOGS
             )
         )
+        self.assertEqual(translate("en", return_to_map), return_to_map)
         registration_tree = ast.parse(
             Path("app/interface_i18n.py").read_text(encoding="utf-8")
         )
@@ -320,14 +327,7 @@ class FindPeopleCopyTranslationTests(unittest.TestCase):
         sequence = [*FIND_PEOPLE_COPY_CATALOGS, "en"]
         payload = {
             "sequence": sequence,
-            "catalogs": {
-                locale: {
-                    **catalog(locale),
-                    **FIND_PEOPLE_COPY_CATALOGS.get(locale, {}),
-                    **FIND_PEOPLE_COPY_EXTRA_CATALOGS.get(locale, {}),
-                }
-                for locale in sequence
-            },
+            "catalogs": {locale: catalog(locale) for locale in sequence},
             "allKeys": all_keys,
             "lookup": lookup_expression,
             "templates": template_expressions,
@@ -437,7 +437,7 @@ process.stdout.write(JSON.stringify(output));
     def test_existing_component_bindings_member_content_callbacks_and_rendering(
         self,
     ):
-        person = ObjectVar(_js_expr="personFixture", _var_type=dict[str, str])
+        person = ObjectVar(_js_expr="personFixture", _var_type=PersonResult)
         item = ObjectVar(
             _js_expr="notificationFixture", _var_type=NotificationItem
         )
@@ -531,31 +531,60 @@ process.stdout.write(JSON.stringify(output));
         self.assertIn('person["can_request"]', panel_source)
         self.assertIn('person["can_respond"]', panel_source)
         self.assertIn('person["is_contact"]', panel_source)
-        for raw_member_field in (
-            'person["name"]',
-            'person["headline"]',
-            'person["city"]',
-            'person["languages"]',
-            'person["skills"]',
-            'person["availability"]',
-            'person["joined"]',
-            'person["rating"]',
-            'person["status_label"]',
-            'person["avatar_path"]',
-            'person["avatar_seed"]',
-        ):
-            self.assertIn(raw_member_field, panel_source)
-        status_function = ast.unparse(functions["localized_person_status"])
-        for status in (
+        member_field_keys = {
+            node.slice.value
+            for node in ast.walk(panel_tree)
+            if isinstance(node, ast.Subscript)
+            and isinstance(node.value, ast.Name)
+            and node.value.id == "person"
+            and isinstance(node.slice, ast.Constant)
+            and isinstance(node.slice.value, str)
+        }
+        self.assertTrue(
+            {
+                "name",
+                "headline",
+                "city",
+                "languages",
+                "skills",
+                "availability",
+                "joined",
+                "rating",
+                "status_label",
+                "avatar_path",
+                "avatar_seed",
+            }
+            <= member_field_keys
+        )
+        status_node = functions["localized_person_status"]
+        expected_statuses = {
             "Request sent — waiting for a reply",
             "They'd like to connect with you",
             "Already in your contacts",
             "Request was declined — you can ask again",
             "You were contacts before",
             "Not connected yet",
-        ):
-            self.assertIn(status, status_function)
-        self.assertIn("status,", status_function)
+        }
+        status_literals = {
+            node.value
+            for node in ast.walk(status_node)
+            if isinstance(node, ast.Constant) and isinstance(node.value, str)
+        }
+        self.assertTrue(expected_statuses <= status_literals)
+        status_matches = [
+            node
+            for node in ast.walk(status_node)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "rx"
+            and node.func.attr == "match"
+        ]
+        self.assertEqual(len(status_matches), 1)
+        self.assertIsInstance(status_matches[0].args[0], ast.Name)
+        self.assertEqual(status_matches[0].args[0].id, "status")
+        self.assertIsInstance(status_matches[0].args[-1], ast.Name)
+        self.assertEqual(status_matches[0].args[-1].id, "status")
 
         header_source = Path("app/components/header.py").read_text(
             encoding="utf-8"
