@@ -153,6 +153,13 @@ class FindPeopleCopyTranslationTests(unittest.TestCase):
         slot_counts = lambda text: Counter(
             name for _, name, _, _ in Formatter().parse(text) if name
         )
+        expected_native_entries = {
+            ("de", "Name"): "Name",
+            ("nl", "{count} contact"): "{count} contact",
+            ("fr", "{count} contact"): "{count} contact",
+            ("fr", "{count} contacts"): "{count} contacts",
+            ("ro", "{count} contact"): "{count} contact",
+        }
         self.assertEqual(
             sum(
                 slot_counts(key) == Counter({"count": 1})
@@ -173,9 +180,15 @@ class FindPeopleCopyTranslationTests(unittest.TestCase):
                 with self.subTest(locale=locale, source=source):
                     self.assertTrue(value.strip())
                     self.assertEqual(slot_counts(value), slot_counts(source))
-                    if (locale, source) == ("de", "Name"):
-                        self.assertEqual(value, "Name")
-                        self.assertEqual(catalog(locale)[source], "Name")
+                    if (locale, source) in expected_native_entries:
+                        expected_value = expected_native_entries[
+                            (locale, source)
+                        ]
+                        self.assertEqual(value, expected_value)
+                        self.assertIn(source, catalog(locale))
+                        self.assertEqual(
+                            catalog(locale)[source], expected_value
+                        )
                     else:
                         self.assertNotEqual(value.casefold(), source.casefold())
                     if locale in scripts:
