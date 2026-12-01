@@ -393,8 +393,8 @@ process.stdout.write(JSON.stringify(output));
         )
         feedback_tree = ast.parse(error_source)
         for name, expected_text in (
-            ("error_banner", "_normalize_contact_feedback(message)"),
-            ("success_banner", "_normalize_contact_feedback(message)"),
+            ("error_banner", "_normalize_owned_feedback(message)"),
+            ("success_banner", "_normalize_owned_feedback(message)"),
         ):
             component = next(
                 node

@@ -315,12 +315,50 @@ privacy, member data, notifications, toast, or layout changes are included.
 `app.test_contact_feedback_translation.ContactFeedbackTranslationTests`
 contains exactly three focused catalog/slot/native-script/additive-registration,
 real-catalog compiled-Node adversarial-value, and shared-banner/custom-paragraph
-checks. **PENDING director execution; do not infer a pass from the test
-definitions.** Toasts, dynamic dates/country enums/fallback metadata, other
-backend/ValueError feedback families, shared accessibility copy, independent
-native-language review, and responsive/RTL/browser verification remain pending.
-The first global translation and wider audit items remain OPEN; no plan status
-changes.
+checks. **VERIFIED: all three passed (0.263 seconds), and the root-map screenshot
+rendered successfully.** The ownership dispatch uses exact `_js_expr` matching;
+English source fallback remains identical, and the two shared banner paragraphs
+now dispatch only their owned state feedback. Earlier winning Forum session-expiry
+text remains intact because `EVENT_CONTEXT_KEYS` excludes that key from Event
+registration and account-password registration uses `setdefault`. Catalog keys
+are deduplicated in `COMPLETE_KEYS`. No independent native-language or private
+browser review is claimed. Toasts, dynamic dates/country enums/fallback metadata,
+other backend/ValueError feedback families, shared accessibility copy, and
+responsive/RTL/browser verification remain pending. The first global translation
+and wider audit items remain OPEN; no plan status changes.
+
+## Non-contact direct-message feedback continuation
+
+`app/interface_catalog_noncontact_feedback.py` defines exactly 14 literal
+feedback sources and one `{limit}` template in the order used by
+`NonContactMessagingState`, including its actual neutral `BLOCK_UNAVAILABLE_MESSAGE`.
+The 15 full-sentence sources have explicit authored entries for all 38
+non-English Settings locales (570 entries), including Burmese (`my`), while
+preserving the Go and Help brand and the exact template slot. Registration into
+the 36 base catalogs and Russian/Urdu additional Settings catalogs is additive
+with `setdefault`; `COMPLETE_KEYS` is extended, and English remains source
+identity. Existing contact, Forum, shared and auth winning values are not
+replaced.
+
+The presentation-only `noncontact_feedback` formatter uses the reactive current
+interface-text lookup, an exact literal whitelist and one anchored escaped
+numeric-template match restricted to ASCII decimal digits. It substitutes the
+captured limit once without changing it, while unknown and already-native text
+passes through unchanged. Shared error/success banner paragraphs dispatch only
+exact `NonContactMessagingState.error` / `.success` Vars after retaining the
+existing narrow ContactsState normalizer. The canonical banner guards, roles,
+classes, white-text/centered options, NonContactPanel wiring, message bodies,
+subjects, names, previews, photos, value errors, state, and responsive design are
+unchanged.
+
+`app.test_noncontact_feedback_translation` contains exactly three focused
+catalog/registration, real-catalog compiled-JavaScript, and owned-banner/panel
+checks. **PENDING director execution; definitions alone do not establish a
+pass.** No independent native-language or private browser review is claimed.
+Notifications/toasts, dates, country enums, fallback metadata, the `1 thread` /
+`N threads` label, shared accessibility copy, and other backend/ValueError
+feedback families remain pending. The first global translation and wider audit
+items remain OPEN; no plan status changes.
 
 ## Completed source groups
 

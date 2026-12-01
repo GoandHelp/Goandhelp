@@ -22,6 +22,27 @@ def _normalize_contact_feedback(
     return message
 
 
+def _normalize_owned_feedback(
+    message: rx.Var[str] | str,
+) -> rx.Var[str] | str:
+    normalized = _normalize_contact_feedback(message)
+    if normalized is not message:
+        return normalized
+    if not isinstance(message, rx.Var):
+        return message
+    from app.states.noncontact_state import NonContactMessagingState
+
+    expression = message._js_expr
+    if expression in {
+        NonContactMessagingState.error._js_expr,
+        NonContactMessagingState.success._js_expr,
+    }:
+        from app.components.noncontact_feedback import noncontact_feedback
+
+        return noncontact_feedback(message)
+    return message
+
+
 def error_banner(message: rx.Var[str] | str) -> rx.Component:
     return rx.cond(
         message,
@@ -30,7 +51,7 @@ def error_banner(message: rx.Var[str] | str) -> rx.Component:
                 "circle-alert", class_name="h-4 w-4 text-[#b86e08] shrink-0"
             ),
             rx.el.p(
-                _normalize_contact_feedback(message),
+                _normalize_owned_feedback(message),
                 class_name="text-sm font-medium text-[#b86e08]",
             ),
             role="alert",
@@ -55,7 +76,7 @@ def success_banner(
                 ),
             ),
             rx.el.p(
-                _normalize_contact_feedback(message),
+                _normalize_owned_feedback(message),
                 class_name=rx.cond(
                     white_text,
                     "gah-inverse-text text-sm font-medium text-white",
