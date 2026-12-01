@@ -58,6 +58,10 @@ from app.interface_catalog_noncontact_feedback import (
     NONCONTACT_FEEDBACK_EXTRA_CATALOGS,
     NONCONTACT_FEEDBACK_KEYS,
 )
+from app.interface_catalog_message_media_feedback import (
+    MESSAGE_MEDIA_FEEDBACK_CATALOGS,
+    MESSAGE_MEDIA_FEEDBACK_KEYS,
+)
 from app.policy_catalog import POLICY_CATALOGS, POLICY_TRANSLATED_KEYS
 
 from app.interface_catalog_forum import FORUM_LABEL_CATALOGS, FORUM_LABEL_KEYS
@@ -940,6 +944,15 @@ for _catalogs in (
         for _key, _value in _entries.items():
             _target_catalog.setdefault(_key, _value)
 
+for _language, _entries in MESSAGE_MEDIA_FEEDBACK_CATALOGS.items():
+    _target_catalog = (
+        ADDITIONAL_SETTINGS_CATALOGS[_language]
+        if _language in ADDITIONAL_SETTINGS_CATALOGS
+        else CATALOGS[_language]
+    )
+    for _key, _value in _entries.items():
+        _target_catalog.setdefault(_key, _value)
+
 COMPLETE_KEYS: tuple[str, ...] = tuple(
     dict.fromkeys(
         [
@@ -1030,6 +1043,7 @@ COMPLETE_KEYS: tuple[str, ...] = tuple(
             *CAPTION_TEMPLATE_KEYS,
             *CONTACT_FEEDBACK_KEYS,
             *NONCONTACT_FEEDBACK_KEYS,
+            *MESSAGE_MEDIA_FEEDBACK_KEYS,
             "clear",
             "optional",
         ]

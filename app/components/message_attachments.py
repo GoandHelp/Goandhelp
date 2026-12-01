@@ -2,6 +2,7 @@ import reflex as rx
 
 from app.states.message_attachment_state import MessageAttachmentState
 from app.interface_i18n import ui, ui_template
+from app.components.message_media_feedback import message_media_feedback
 
 
 def pending_photo(path: rx.Var[str], index: rx.Var[int]) -> rx.Component:
@@ -83,7 +84,7 @@ def message_attachments() -> rx.Component:
         rx.cond(
             MessageAttachmentState.error,
             rx.el.p(
-                MessageAttachmentState.error,
+                message_media_feedback(MessageAttachmentState.error),
                 role="alert",
                 class_name="px-2 pb-2 text-sm text-[#b86e08]",
             ),

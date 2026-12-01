@@ -40,6 +40,17 @@ def _normalize_owned_feedback(
         from app.components.noncontact_feedback import noncontact_feedback
 
         return noncontact_feedback(message)
+    from app.states.message_deletion_state import MessageDeletionState
+    from app.states.message_attachment_state import MessageAttachmentState
+
+    if expression in {
+        MessageDeletionState.error._js_expr,
+        MessageDeletionState.success._js_expr,
+        MessageAttachmentState.error._js_expr,
+    }:
+        from app.components.message_media_feedback import message_media_feedback
+
+        return message_media_feedback(message)
     return message
 
 

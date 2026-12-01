@@ -5,6 +5,9 @@ import reflex as rx
 from reflex.vars.base import VarData
 
 from app.interface_catalog_job_feedback import JOB_FEEDBACK_LITERAL_KEYS
+from app.interface_catalog_message_media_feedback import (
+    MESSAGE_MEDIA_FEEDBACK_KEYS,
+)
 from app.interface_i18n import ui
 from app.states.auth_state import AuthState
 
@@ -60,7 +63,10 @@ def job_feedback(message: rx.Var[str] | str) -> rx.Var[str]:
             f"(_token, slot) => Object.prototype.hasOwnProperty.call({values}, slot) ? {values}[slot] : _token) : null)"
         )
         branches.append(branch)
-    literal_keys = json.dumps(JOB_FEEDBACK_LITERAL_KEYS, ensure_ascii=False)
+    literal_keys = json.dumps(
+        (*JOB_FEEDBACK_LITERAL_KEYS, *MESSAGE_MEDIA_FEEDBACK_KEYS),
+        ensure_ascii=False,
+    )
     expression = (
         "(() => { const source = "
         f"{source}; let match; const translated = "

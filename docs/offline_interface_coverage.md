@@ -353,12 +353,53 @@ unchanged.
 
 `app.test_noncontact_feedback_translation` contains exactly three focused
 catalog/registration, real-catalog compiled-JavaScript, and owned-banner/panel
-checks. **PENDING director execution; definitions alone do not establish a
-pass.** No independent native-language or private browser review is claimed.
-Notifications/toasts, dates, country enums, fallback metadata, the `1 thread` /
-`N threads` label, shared accessibility copy, and other backend/ValueError
-feedback families remain pending. The first global translation and wider audit
-items remain OPEN; no plan status changes.
+checks. The supplied combined run of the three Noncontact checks and three
+Contact-feedback checks **VERIFIED all six passing (0.519 seconds)** after one
+test-only repair to the Czech Latin-script classification map. That adjustment
+changed no application or catalog content. No independent native-language or
+private-browser review is claimed. Notifications/toasts, dates, country enums,
+fallback metadata, the `1 thread` / `N threads` label, shared accessibility
+copy, and other backend/ValueError feedback families remain pending. The first
+global translation and wider audit items remain OPEN; no plan status changes.
+
+## Message photo and deletion feedback continuation
+
+`app/interface_catalog_message_media_feedback.py` defines exactly 24 fixed
+source strings for staged-photo removal, signed-in conversation upload and
+attachment validation, conversation changes, message validation and deletion,
+and the surfaced oversized-source-photo exception. The 24 full phrases have
+explicit native-authored rows for all 38 non-English Settings locales (912
+literal entries); English remains source identity. Exact punctuation is retained,
+including the two sources without terminal periods. JPEG, PNG, WebP, MB, the
+five-photo cap, 3 MB bounds and 2000-character limit retain their meanings.
+Registration adds the entries with `setdefault` to existing base and Russian /
+Urdu Settings catalogs and extends `COMPLETE_KEYS`, preserving earlier winning
+translations. The strict static rows do not include exceptions handled internally
+without user-visible state feedback.
+
+The presentation-only literal-whitelist formatter is wired into the existing
+photo-attachment error paragraph and shared owned-feedback dispatcher for the
+exact MessageDeletionState error/success and MessageAttachmentState error Vars.
+The existing Contact, Noncontact and Job feedback formatters also recognize only
+the additive fixed-message whitelist after their existing template branches;
+this allows photo-persistence ValueErrors surfaced through those owning state
+fields to translate. Unknown strings, member-authored content, and already-native
+text remain unchanged. Existing banners, roles, upload controls, limits, MIME
+acceptance, callbacks, state, file handling, database behavior, attached-image
+references and responsive white/apricot-orange presentation are untouched.
+
+`app.test_message_media_feedback_translation` defines three focused
+catalog/registration, compiled-JavaScript propagation, and owned-banner/upload
+checks. **PENDING actual direct execution; tests defined are not a verified
+result.** The current offline CLI snapshot reported 121 static candidates,
+including only the two missing-locale candidates `1000 km+` and `N` plus two SI
+` km` template audits; helper `field_label` arguments are not proof of remaining
+untranslated sources. This inventory is not exhaustive. The earlier root-map
+screenshot rendered after UI wiring, but private-browser and native-human review
+remain unverified. Remaining toasts/notification titles, dates/countries/fallback
+metadata, shared accessibility copy and other backend feedback families remain
+outside this scope. Global translation and audit items remain OPEN; no plan status
+or global-completion claim is made.
 
 ## Completed source groups
 
