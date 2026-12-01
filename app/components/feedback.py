@@ -11,10 +11,10 @@ def _normalize_contact_feedback(
         return message
     from app.states.contacts_state import ContactsState
 
-    expression = str(message)
+    expression = message._js_expr
     if expression in {
-        ContactsState.error.to_string(),
-        ContactsState.success.to_string(),
+        ContactsState.error._js_expr,
+        ContactsState.success._js_expr,
     }:
         from app.components.contact_feedback import contact_feedback
 

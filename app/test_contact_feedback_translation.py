@@ -24,7 +24,7 @@ from app.interface_catalog_contact_feedback import (
     CONTACT_FEEDBACK_ROWS,
     CONTACT_FEEDBACK_TEMPLATE_KEYS,
 )
-from app.interface_catalog_account_password import ACCOUNT_PASSWORD_CATALOGS
+from app.interface_catalog_forum_feedback import FORUM_FEEDBACK_CATALOGS
 from app.interface_i18n import COMPLETE_KEYS, catalog, translate, ui
 from app.member_blocks import BLOCK_UNAVAILABLE_MESSAGE
 from app.models import SETTINGS_LANGUAGE_OPTIONS
@@ -195,7 +195,7 @@ class ContactFeedbackTranslationTests(unittest.TestCase):
             all(translate("en", key) == key for key in CONTACT_FEEDBACK_KEYS)
         )
         preserved_source = "Your session expired — please sign in again."
-        for locale, existing in ACCOUNT_PASSWORD_CATALOGS.items():
+        for locale, existing in FORUM_FEEDBACK_CATALOGS.items():
             with self.subTest(preserved_locale=locale):
                 self.assertEqual(
                     catalog(locale)[preserved_source],
@@ -255,13 +255,16 @@ class ContactFeedbackTranslationTests(unittest.TestCase):
         for locale, _label in SETTINGS_LANGUAGE_OPTIONS:
             current_catalog = catalog(locale)
             for source in CONTACT_FEEDBACK_LITERAL_KEYS:
-                cases.append((source, current_catalog[source], locale))
+                expected = source if locale == "en" else current_catalog[source]
+                cases.append((source, expected, locale))
             for source in CONTACT_FEEDBACK_TEMPLATE_KEYS:
                 slot = "name" if "{name}" in source else "limit"
                 values = names if slot == "name" else ("0", "500", "2000")
                 for value in values:
                     raw = source.replace(f"{{{slot}}}", value)
-                    translated = current_catalog[source]
+                    translated = (
+                        source if locale == "en" else current_catalog[source]
+                    )
                     expected = str(value).join(translated.split(f"{{{slot}}}"))
                     cases.append((raw, expected, locale))
             for original in (
@@ -276,12 +279,15 @@ class ContactFeedbackTranslationTests(unittest.TestCase):
 
         payload = {
             "expression": expression,
+            "catalogs": {
+                locale: catalog(locale)
+                for locale, _label in SETTINGS_LANGUAGE_OPTIONS
+            },
             "cases": [
                 {
                     "source": source,
                     "expected": expected,
                     "locale": locale,
-                    "catalog": catalog(locale),
                 }
                 for source, expected, locale in cases
             ],
@@ -292,7 +298,7 @@ let sourceFixture = '';
 let interfaceTextFixture = {};
 const output = payload.cases.map(item => {
   sourceFixture = item.source;
-  interfaceTextFixture = item.catalog;
+  interfaceTextFixture = payload.catalogs[item.locale];
   return eval(payload.expression);
 });
 process.stdout.write(JSON.stringify(output));
