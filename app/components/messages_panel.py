@@ -2,6 +2,7 @@ import reflex as rx
 
 from app.interface_i18n import ui, ui_template, ui_template_multi
 from app.components.job_feedback import job_feedback
+from app.components.contact_feedback import contact_feedback
 from app.avatars import animal_avatar, member_avatar
 
 from app.states.message_deletion_state import MessageDeletionState
@@ -220,7 +221,7 @@ def compose_area() -> rx.Component:
             rx.cond(
                 ContactsState.error,
                 rx.el.p(
-                    ContactsState.error,
+                    contact_feedback(ContactsState.error),
                     role="alert",
                     class_name="mt-3 rounded-xl bg-[#fff7e8] px-3 py-2 text-xs font-semibold text-[#e08b12]",
                 ),

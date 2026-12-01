@@ -4,6 +4,24 @@ from app.interface_i18n import ui
 from app.states.discovery_state import DiscoveryState
 
 
+def _normalize_contact_feedback(
+    message: rx.Var[str] | str,
+) -> rx.Var[str] | str:
+    if not isinstance(message, rx.Var):
+        return message
+    from app.states.contacts_state import ContactsState
+
+    expression = str(message)
+    if expression in {
+        ContactsState.error.to_string(),
+        ContactsState.success.to_string(),
+    }:
+        from app.components.contact_feedback import contact_feedback
+
+        return contact_feedback(message)
+    return message
+
+
 def error_banner(message: rx.Var[str] | str) -> rx.Component:
     return rx.cond(
         message,
@@ -11,7 +29,10 @@ def error_banner(message: rx.Var[str] | str) -> rx.Component:
             rx.icon(
                 "circle-alert", class_name="h-4 w-4 text-[#b86e08] shrink-0"
             ),
-            rx.el.p(message, class_name="text-sm font-medium text-[#b86e08]"),
+            rx.el.p(
+                _normalize_contact_feedback(message),
+                class_name="text-sm font-medium text-[#b86e08]",
+            ),
             role="alert",
             class_name="flex items-start gap-2 rounded-xl border border-[#e08b12] bg-[#fff7e8] px-4 py-3 w-full",
         ),
@@ -34,7 +55,7 @@ def success_banner(
                 ),
             ),
             rx.el.p(
-                message,
+                _normalize_contact_feedback(message),
                 class_name=rx.cond(
                     white_text,
                     "gah-inverse-text text-sm font-medium text-white",

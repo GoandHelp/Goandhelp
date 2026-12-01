@@ -277,11 +277,50 @@ callbacks and member/admin-authored note text remain unchanged.
 
 `app.test_caption_templates_translation.CaptionTemplatesTranslationTests`
 contains exactly three focused catalog/script/slot, real-catalog compiled Node,
-and component AST/render checks. **PENDING** director execution; do not infer a
-pass from the test definitions. Backend feedback, dynamic metadata/date
-formatting, country enums, shared/default accessibility text, native-language
-review, and browser/RTL/responsive checks remain pending. Both global
-translation and audit items remain OPEN; no plan status changes.
+and component AST/render checks. **VERIFIED: all three checks passed** after two
+harness-only repairs: Python expected-value formatting now uses `str(value).join`
+and the component AST filter is limited to source 3. The post-caption offline
+CLI inventory reported 121 static candidates, with two missing-locale entries
+(`1000 km+` and `N`) and only the two remaining SI ` km` template audits; these are
+observations, not a global completeness claim. The root-map screenshot passed
+after one timeout retry. Private-caption browser verification was not performed.
+Backend feedback, dynamic metadata/date formatting, country enums,
+shared/default accessibility text, native-language review, and browser/RTL/
+responsive checks remain pending. Both global translation and audit items
+remain OPEN; no plan status changes.
+
+## Contact feedback presentation continuation
+
+`app/interface_catalog_contact_feedback.py` supplies exactly 19 literal and 11
+single-slot contact-feedback sources for all 38 non-English Settings locales
+(1,140 static authored entries). The 19th literal is the actual shared
+`BLOCK_UNAVAILABLE_MESSAGE`, retaining its neutral unavailable meaning without
+revealing which member blocked whom. Eight templates preserve `{name}` and three
+preserve `{limit}`. All 38 locale rows are explicit, including Burmese (`my`);
+English remains source identity. Catalog registration is additive with
+`setdefault`, including Russian/Urdu Settings catalogs, and `COMPLETE_KEYS` is
+extended only with these sources. Existing translations, raw state values and
+all member-authored content remain unchanged.
+
+The presentation-only `contact_feedback` formatter recognizes only the exact
+19-source literal whitelist and the 11 anchored templates. It reuses current
+Auth interface text reactively, inserts captured names/numeric limits literally
+in a single pass, and leaves unknown/already-localized text untouched. Shared
+error/success banners normalize only the exact raw `ContactsState.error` and
+`ContactsState.success` Var references; the Inbox compose error paragraph uses
+the formatter directly. All guards, semantic roles, classes, callbacks, other
+state fields and workflows remain unchanged. No state, database, auth/access,
+privacy, member data, notifications, toast, or layout changes are included.
+
+`app.test_contact_feedback_translation.ContactFeedbackTranslationTests`
+contains exactly three focused catalog/slot/native-script/additive-registration,
+real-catalog compiled-Node adversarial-value, and shared-banner/custom-paragraph
+checks. **PENDING director execution; do not infer a pass from the test
+definitions.** Toasts, dynamic dates/country enums/fallback metadata, other
+backend/ValueError feedback families, shared accessibility copy, independent
+native-language review, and responsive/RTL/browser verification remain pending.
+The first global translation and wider audit items remain OPEN; no plan status
+changes.
 
 ## Completed source groups
 
